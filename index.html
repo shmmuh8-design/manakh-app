@@ -131,6 +131,11 @@
   .agri-bell{ border:1px solid var(--line); background:rgba(255,255,255,.06); border-radius:12px; width:42px; height:42px; font-size:1.15rem; flex-shrink:0; cursor:pointer; }
   .agri-bell.on{ background:rgba(255,211,107,.18); border-color:rgba(255,211,107,.5); }
   .agri-empty{ color:var(--text-2); margin:0; text-align:center; padding:8px 0; }
+  .bird-phase{ text-align:center; padding:18px 14px; }
+  .bird-phase .bp-ic{ font-size:2.6rem; line-height:1; }
+  .bird-phase h3{ margin:6px 0 4px; font-size:1.2rem; }
+  .bird-phase p{ margin:0; color:var(--text-2); font-size:.95rem; line-height:1.7; }
+  .bird-where{ display:block; color:#9fd3ff; font-size:.88rem; margin-top:3px; }
   .agri-note{ color:var(--text-3); font-size:.88rem; line-height:1.8; margin:6px 4px 14px; }
   .f14-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
   .card-head + .f14-row{ border-top:0; }
@@ -1399,7 +1404,7 @@
   <!-- ============ SEASONS SUBPAGE ============ -->
   <section class="page tabbed" id="page-seasons">
     <div class="back-row"><h1>الأنواء والفلك</h1></div>
-    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="anwaa">✦ الأنواء</button><button class="tab" type="button" data-tab="agri">🌾 الزراعة 👑</button><button class="tab" type="button" data-tab="seasons">🍂 الفصول</button><button class="tab" type="button" data-tab="zodiac">♈ الأبراج</button><button class="tab" type="button" data-tab="stars">⭐ النجوم</button><button class="tab" type="button" data-tab="moon">🌙 القمر</button><button class="tab" type="button" data-tab="conj">🪐 الاقترانات</button><button class="tab" type="button" data-tab="meteors">☄️ الشهب</button><button class="tab" type="button" data-tab="space">🛰️ الفضاء</button></div>
+    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="anwaa">✦ الأنواء</button><button class="tab" type="button" data-tab="agri">🌾 الزراعة 👑</button><button class="tab" type="button" data-tab="birds">🕊️ الطيور 👑</button><button class="tab" type="button" data-tab="seasons">🍂 الفصول</button><button class="tab" type="button" data-tab="zodiac">♈ الأبراج</button><button class="tab" type="button" data-tab="stars">⭐ النجوم</button><button class="tab" type="button" data-tab="moon">🌙 القمر</button><button class="tab" type="button" data-tab="conj">🪐 الاقترانات</button><button class="tab" type="button" data-tab="meteors">☄️ الشهب</button><button class="tab" type="button" data-tab="space">🛰️ الفضاء</button></div>
     <div class="panes">
     <div class="pane" data-pane="anwaa">
     <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">التقويم الفلكي الزراعي التقليدي — 28 نوءًا، كل واحد نجمه ووصفه وإرشاداته الزراعية</p>
@@ -1420,6 +1425,7 @@
   
     </div>
     <div class="pane" data-pane="agri"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">تقويم الزراعة في عُمان — متى تزرع كل محصول، مع تذكير بداية الموسم</p><div id="mxAgri"></div></div>
+    <div class="pane" data-pane="birds"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">هجرة الطيور في عُمان — وش يمر الحين، ومتى، ووين تشوفه</p><div id="mxBirds"></div></div>
     <div class="pane" data-pane="seasons">
     <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">الأبراج ومنازل القمر لكل فصل — التقويم الفلكي التقليدي</p>
 
@@ -4903,6 +4909,7 @@
     const FEATS = [
       ['🌾','تقويم الزراعة العُماني','متى تزرع كل محصول في عُمان، مع تذكير يوصلك أول الموسم'],
       ['📅','توقعات 14 يوم','الحرارة والمطر والرياح لأسبوعين قدّام لولايتك'],
+      ['🕊️','هجرة الطيور','وش يمر على عُمان كل موسم، ومتى، ووين تشوفه'],
       ['🔔','تنبيهات الزراعة','إشعار بداية موسم كل محصول تختاره، حتى والتطبيق مقفل'],
       ['💛','تدعم تطبيق عُماني','وكل المميزات الحالية تظل مجانية'],
     ];
@@ -5025,6 +5032,45 @@
       try{ if(list.length) await L.schedule({ notifications:list }); }catch(e){}
     }
 
+    // ---------- هجرة الطيور في عُمان (مواعيد تقريبية، تختلف من سنة لسنة) ----------
+    const BIRDS = [
+      { n:'الطيور الخواضة (الطيطوي والزقزاق)', e:'🦩', g:'w', w:[[8,1,4,30]], where:'بر الحكمان، جزيرة مصيرة، أخوار الساحل', t:'مئات الآلاف تمر وتشتّي على سواحل عُمان، وأكثرها في الخريف.' },
+      { n:'زقزاق السرطان', e:'🦀', g:'w', w:[[9,1,4,15]], where:'بر الحكمان، مصيرة، خور جراما، رأس الحد', t:'طائر مميز يتغذى على السرطانات؛ عُمان من أهم أماكنه في العالم.' },
+      { n:'الفلامنغو', e:'🦩', g:'w', w:[[10,1,4,15]], where:'بر الحكمان، أخوار ظفار، الأنصاب', t:'أسراب وردية في البحيرات والأخوار الضحلة.' },
+      { n:'العقاب السهبي', e:'🦅', g:'w', w:[[11,1,3,15]], where:'ظفار — ريسوت وما حولها', t:'يشتّي في ظفار بأعداد كبيرة؛ من أشهر مشاهد الجوارح في عُمان.' },
+      { n:'اللقلق الأبيض ولقلق أبديم', e:'🪶', g:'w', w:[[11,1,3,15]], where:'مزارع وسهول ظفار', t:'أسراب اللقلق الأبيض، وبينها أحياناً لقلق أبديم النادر.' },
+      { n:'النوارس والخطاف البحري', e:'🕊️', g:'w', w:[[11,1,3,31]], where:'الشواطئ والموانئ والأخوار', t:'أنواع كثيرة من النوارس تشتّي على السواحل.' },
+      { n:'البط المهاجر', e:'🦆', g:'w', w:[[11,1,3,15]], where:'أراضي الأنصاب الرطبة، أخوار ظفار', t:'يتجمع في البحيرات والمياه الهادئة طول الشتاء.' },
+      { n:'الجوارح المهاجرة (العقبان والصقور والحدآت)', e:'🦅', g:'p', w:[[9,15,11,30],[2,15,4,15]], where:'الجبال والسهول، وظفار', t:'تعبر عُمان بين آسيا وأفريقيا؛ أكثرها في الخريف.' },
+      { n:'الشقراق والوروار', e:'🌈', g:'p', w:[[8,15,10,31],[3,15,5,15]], where:'المزارع والأودية', t:'طيور ملوّنة تعبر في الربيع والخريف.' },
+      { n:'السنونو', e:'🐦', g:'p', w:[[9,1,11,15],[3,1,5,15]], where:'المزارع والمسطحات المائية', t:'تطير منخفضة فوق الماء والحقول وهي تصطاد الحشرات.' },
+      { n:'الطيور المغرّدة الصغيرة (الهازجات والصرد)', e:'🐤', g:'p', w:[[8,15,11,15],[3,1,5,15]], where:'الحدائق والمزارع والأودية الخضراء', t:'تتوقف ترتاح وتتغذى في الخضرة، خاصة بعد الأمطار.' },
+      { n:'صقر الغروب (الصقر الأسخم)', e:'🦅', g:'s', w:[[4,15,10,31]], where:'جزر مسقط: الفحل، السوادي، الديمانيات', t:'يجي يتكاثر في الصيف، ويرجع لمدغشقر في الخريف.' },
+    ];
+    const BG = { w:['❄️','زوار الشتاء','طيور تجي من الشمال تقضي الشتاء في عُمان'], p:['🔁','طيور العبور','تمر على عُمان في الربيع والخريف وهي في طريقها'], s:['☀️','زوار الصيف','طيور تجي تتكاثر في عُمان'] };
+    const PHASE = m => m >= 8 && m <= 11 ? ['🍂','موسم هجرة الخريف','الطيور نازلة من الشمال لأفريقيا وجنوب آسيا، والذروة في سبتمبر وأكتوبر.']
+      : m === 12 || m <= 2 ? ['❄️','موسم زوار الشتاء','أحسن وقت تشوف الفلامنغو والعقاب السهبي والطيور الخواضة.']
+      : m <= 5 ? ['🌸','موسم هجرة الربيع','الطيور راجعة للشمال تتكاثر، والذروة في مارس وأبريل.']
+      : ['☀️','موسم الصيف','الهجرة هادية؛ وقت صقر الغروب على جزر مسقط.'];
+    const HOT = [['بر الحكمان','الوسطى — من أهم مواقع الطيور الخواضة في الشرق الأوسط'],['جزيرة مصيرة','زقزاق السرطان والطيور الخواضة'],['أخوار ظفار','صلالة، روري، المغسيل، الدهاريز — شتاءً وفي مواسم العبور'],['ريسوت','العقاب السهبي واللقالق شتاءً'],['أراضي الأنصاب الرطبة','مسقط — البط والطيور المائية'],['جزر الديمانيات والفحل','صقر الغروب وطيور البحر صيفاً']];
+    function paintBirds(){
+      const el = $('mxBirds'); if(!el) return;
+      const now = new Date(), [pi, pt, ps] = PHASE(now.getMonth() + 1);
+      const nowList = BIRDS.filter(b => cropNow(b, now));
+      if(!P.on){
+        el.innerHTML = lockHTML('🕊️', 'هجرة الطيور في عُمان', 'وش يمر على عُمان كل موسم: الفلامنغو، والعقاب السهبي، وزقزاق السرطان وغيرها، ومتى ووين تشوفها.')
+          + `<div class="card mx-blur"><div class="card-head"><h2>يمر الحين</h2></div>${nowList.slice(0, 4).map(b => `<div class="agri-row"><span class="agri-e">${b.e}</span><span class="agri-n"><b>${b.n}</b><small>${winText(b)}</small></span></div>`).join('')}</div>`;
+        return;
+      }
+      const row = b => `<div class="agri-row"><span class="agri-e">${b.e}</span>
+          <span class="agri-n"><b>${b.n}${cropNow(b, now) ? ' <em class="agri-now">يمر الحين</em>' : ''}</b><small>${winText(b)}</small>${monthBar(b)}<span class="bird-where">📍 ${esc(b.where)}</span><small class="agri-tip">${esc(b.t)}</small></span></div>`;
+      el.innerHTML = `<div class="card bird-phase"><div class="bp-ic">${pi}</div><h3>${pt}</h3><p>${ps}</p></div>
+        <div class="card"><div class="card-head"><h2>🔭 يمر الحين — ${MON[now.getMonth()]}</h2></div>${nowList.length ? nowList.map(row).join('') : '<p class="agri-empty">الهجرة هادية هالأيام.</p>'}</div>
+        ${Object.keys(BG).map(g => `<div class="card"><div class="card-head"><h2>${BG[g][0]} ${BG[g][1]}</h2></div><p class="agri-note" style="margin:0 0 4px">${BG[g][2]}</p>${BIRDS.filter(b => b.g === g).map(row).join('')}</div>`).join('')}
+        <div class="card"><div class="card-head"><h2>📍 أشهر أماكن المشاهدة</h2></div>${HOT.map(([a, b]) => `<div class="agri-row"><span class="agri-e">🔭</span><span class="agri-n"><b>${a}</b><small>${b}</small></span></div>`).join('')}</div>
+        <p class="agri-note">المواعيد تقريبية وتختلف من سنة لسنة حسب الطقس والرياح. شاهد الطيور من بعيد ولا تزعجها، وخاصة وقت التعشيش 🤍</p>`;
+    }
+
     // ---------- توقعات 14 يوم ----------
     const WX = c => c === 0 ? ['☀️','صحو'] : c <= 2 ? ['🌤️','غائم جزئياً'] : c === 3 ? ['☁️','غائم'] : c <= 48 ? ['🌫️','ضباب'] : c <= 57 ? ['🌦️','رذاذ'] : c <= 67 ? ['🌧️','مطر'] : c <= 77 ? ['🌨️','ثلج'] : c <= 82 ? ['🌧️','زخات مطر'] : c <= 86 ? ['🌨️','زخات'] : ['⛈️','عواصف رعدية'];
     let f14 = { key:'', data:null, busy:false };
@@ -5057,7 +5103,7 @@
     // ---------- الربط بالصفحات ----------
     function paint14Pane(){ const el = $('mx14'); if(!el) return; if(!P.on){ el.innerHTML = lockHTML('📅', 'توقعات 14 يوم', 'الحرارة والمطر والرياح لأسبوعين قدّام لولايتك — خطط لرحلتك ومزرعتك.'); return; } f14.key = ''; load14(); }
     function paintRow(){ const r = $('rowPro'); if(r) r.querySelector('.name').innerHTML = FREE ? 'مناخ برو <small style="color:#7be8ab">🎁 مجاني الحين</small>' : P.on ? 'مناخ برو <small style="color:#7be8ab">مفعّل ✓</small>' : 'مناخ برو <small>تقويم الزراعة · توقعات 14 يوم</small>'; }
-    function paintAll(){ paintAgri(); paint14Pane(); paintRow(); paintWall(); }
+    function paintAll(){ paintAgri(); paintBirds(); paint14Pane(); paintRow(); paintWall(); }
     document.addEventListener('click', e => { if(e.target.closest('[data-mx-pro], #rowPro')) openWall(); });
     document.addEventListener('tabchange', e => { const d = e.detail || {}; if(d.page === 'page-weather' && d.tab === 'f14' && P.on) load14(); });
     if(typeof selectCity === 'function'){ const prev = selectCity; selectCity = function(c){ prev(c); f14.key = ''; const sec = $('page-weather'); if(P.on && sec && sec._tabs && sec._tabs.current() === 'f14') load14(); }; }

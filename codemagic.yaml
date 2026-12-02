@@ -33,11 +33,30 @@ workflows:
           # آيفون فقط (بدون آيباد) عشان ما تطلب Apple صور آيباد
           sed -i '' 's/TARGETED_DEVICE_FAMILY = "[0-9,]*";/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
           [ -f ios/App/Podfile ] && sed -i '' "s/platform :ios, .*/platform :ios, '15.0'/" ios/App/Podfile
+          # Xcode 27 ما يقبل مكتبات Pods أقل من iOS 15 — نرفعها كلها لـ 15.0
+          [ -f ios/App/Podfile ] && perl -0pi -e 's/assertDeploymentTarget\(installer\)/assertDeploymentTarget(installer)\n  installer.pods_project.targets.each { |t| t.build_configurations.each { |c| c.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0" } }/' ios/App/Podfile
+          grep -n "IPHONEOS_DEPLOYMENT_TARGET" ios/App/Podfile || echo "تنبيه: ما انضاف تعديل Podfile"
           npm run assets
           npx cap sync ios
+          # Xcode 27 يشترط دورة حياة UIScene وإلا يطيح التطبيق عند الفتح — نضيف SceneDelegate بسيط يحمل نافذة Main.storyboard
+          grep -q "class SceneDelegate" ios/App/App/AppDelegate.swift || cat >> ios/App/App/AppDelegate.swift <<'SWIFT'
+
+          class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+              var window: UIWindow?
+          }
+          SWIFT
       - name: إعدادات التطبيق (الاسم، الموقع، الاتجاه، اللغة)
         script: |
           PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Delete :UIApplicationSceneManifest" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest dict" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UIApplicationSupportsMultipleScenes bool false" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations dict" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication array" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0 dict" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneConfigurationName string Default Configuration" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneDelegateClassName string App.SceneDelegate" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneStoryboardFile string Main" $PLIST
           /usr/libexec/PlistBuddy -c "Delete :CFBundleDisplayName" $PLIST || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string مناخ" $PLIST
           /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string يستخدم مناخ موقعك لعرض الطقس ومواقيت الصلاة والقبلة والاقترانات لمكانك" $PLIST || true
