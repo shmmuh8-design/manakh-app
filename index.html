@@ -131,6 +131,32 @@
   .agri-bell{ border:1px solid var(--line); background:rgba(255,255,255,.06); border-radius:12px; width:42px; height:42px; font-size:1.15rem; flex-shrink:0; cursor:pointer; }
   .agri-bell.on{ background:rgba(255,211,107,.18); border-color:rgba(255,211,107,.5); }
   .agri-empty{ color:var(--text-2); margin:0; text-align:center; padding:8px 0; }
+  .sc-row{ display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .card-head + .sc-row{ border-top:0; }
+  .sc-ic{ font-size:1.8rem; width:38px; text-align:center; flex-shrink:0; }
+  .sc-n{ flex:1; min-width:0; } .sc-n b{ display:block; font-size:1.05rem; } .sc-n small{ display:block; color:var(--text-2); font-size:.88rem; line-height:1.6; }
+  .sc-big{ font-size:1.5rem; font-weight:800; min-width:54px; text-align:center; border-radius:14px; padding:6px 8px; color:#0b1324; }
+  .sc-days{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:8px; }
+  .sc-days span{ text-align:center; border-radius:9px; padding:4px 0; font-size:.72rem; font-weight:800; color:#0b1324; line-height:1.3; }
+  .sc-days span i{ display:block; font-style:normal; font-weight:600; font-size:.64rem; opacity:.8; }
+  .sc-days span.we{ outline:2px solid #ffd36b; outline-offset:1px; }
+  .warn-box{ background:rgba(255,122,122,.14); border:1px solid rgba(255,122,122,.45); color:#ffd0d0; border-radius:14px; padding:10px 12px; font-size:.9rem; line-height:1.7; margin:8px 0; }
+  .dust-hero{ text-align:center; padding:20px 14px; }
+  .dust-hero .dv{ font-size:2.6rem; font-weight:800; line-height:1; } .dust-hero .dl{ font-size:1.15rem; font-weight:800; margin-top:6px; } .dust-hero p{ color:var(--text-2); margin:8px 0 0; line-height:1.7; font-size:.94rem; }
+  .dust-bars{ display:flex; align-items:flex-end; gap:2px; height:90px; margin:10px 0 4px; }
+  .dust-bars i{ flex:1; border-radius:3px 3px 0 0; min-height:3px; }
+  .dust-axis{ display:flex; justify-content:space-between; color:var(--text-3); font-size:.72rem; }
+  .mx-toggle{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; border:1px solid var(--line); background:rgba(255,255,255,.05); color:inherit; border-radius:14px; padding:12px 14px; font:inherit; font-weight:700; cursor:pointer; text-align:start; }
+  .mx-toggle small{ display:block; font-weight:500; color:var(--text-2); font-size:.85rem; }
+  .mx-toggle .sw{ width:46px; height:28px; border-radius:999px; background:rgba(255,255,255,.18); position:relative; flex-shrink:0; transition:background .2s; }
+  .mx-toggle .sw::after{ content:""; position:absolute; top:3px; inset-inline-start:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:inset-inline-start .2s; }
+  .mx-toggle.on .sw{ background:#3fc58a; } .mx-toggle.on .sw::after{ inset-inline-start:21px; }
+  .kh-count{ text-align:center; padding:20px 14px; } .kh-count .n{ font-size:3rem; font-weight:800; line-height:1; color:#9fe0c0; } .kh-count h3{ margin:8px 0 4px; } .kh-count p{ margin:0; color:var(--text-2); }
+  .kh-bar{ height:10px; border-radius:6px; background:rgba(255,255,255,.1); overflow:hidden; margin:12px 4px 0; } .kh-bar i{ display:block; height:100%; background:linear-gradient(90deg,#7be8ab,#3fc58a); }
+  .td-row{ display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-top:1px solid var(--line); gap:10px; }
+  .card-head + .td-row{ border-top:0; }
+  .td-row b{ font-size:1.02rem; } .td-row small{ color:var(--text-2); display:block; font-size:.85rem; }
+  .td-v{ text-align:end; font-weight:800; white-space:nowrap; display:flex; gap:10px; align-items:baseline; direction:ltr; } .td-v .hi{ color:#ffb27a; font-size:1.1rem; } .td-v .lo{ color:#8fd0ff; }
   .bird-phase{ text-align:center; padding:18px 14px; }
   .bird-phase .bp-ic{ font-size:2.6rem; line-height:1; }
   .bird-phase h3{ margin:6px 0 4px; font-size:1.2rem; }
@@ -419,7 +445,26 @@
   .map-chip.on{ color:#06232a; border-color:transparent; background:linear-gradient(150deg,#7af0da,#2bb6c9); }
   .map-chip.on.thunder{ background:linear-gradient(150deg,#ffe27a,#ffb066); }
   .map-wrap{ position:relative; border-radius:20px; overflow:hidden; border:1px solid var(--line); margin-bottom:10px; }
-  #wxMap{ height:56vh; min-height:340px; background:#0a1120; }
+  #wxMap{ height:68vh; min-height:420px; background:#0b2a4a; }
+  .sat-tiles{ filter:saturate(.9) brightness(.92) contrast(1.05); }
+  .ar-lbl{ background:none; border:0; white-space:nowrap; font-family:"Tajawal","Cairo",sans-serif; font-weight:800; color:#fff; text-shadow:0 0 3px #000,0 0 6px rgba(0,0,0,.85),0 2px 2px #000; transform:translate(-50%,-50%); pointer-events:none; }
+  .ar-lbl.city{ font-size:17px; } .ar-lbl.town{ font-size:14px; font-weight:700; }
+  .ar-lbl.country{ font-size:30px; color:rgba(225,205,235,.92); letter-spacing:.5px; line-height:1.05; text-align:center; text-shadow:0 0 4px rgba(40,10,60,.9),0 2px 3px rgba(0,0,0,.8); }
+  .ar-dot{ width:7px; height:7px; border-radius:50%; background:#fff; border:2px solid #1b2b44; box-shadow:0 0 0 2px rgba(255,255,255,.35); }
+  .star-pin{ width:34px; height:42px; filter:drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
+  .map-vleg{ position:absolute; z-index:500; top:50%; inset-inline-end:8px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(12,18,32,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:14px; padding:8px 6px; font-size:.72rem; color:#dfe6f2; font-weight:700; }
+  .map-vleg i{ width:10px; height:150px; border-radius:6px; background:linear-gradient(180deg,#e0203a,#ff7a1a,#ffe066,#1b3fd6,#2f86ff,#8ad0ff); }
+  .map-fabs{ position:absolute; z-index:500; inset-inline-start:10px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:1px; background:rgba(12,18,32,.78); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:16px; overflow:hidden; }
+  .map-fab{ width:50px; height:50px; border:0; background:transparent; color:#fff; font-size:1.35rem; display:grid; place-items:center; cursor:pointer; }
+  .map-fab + .map-fab{ border-top:1px solid rgba(255,255,255,.12); }
+  .map-fab.off{ opacity:.4; }
+  .map-wrap .radar-bar{ position:absolute; z-index:500; left:10px; right:10px; bottom:12px; margin:0; background:rgba(12,18,32,.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:18px; padding:10px 14px; box-shadow:0 8px 20px -8px rgba(0,0,0,.6); }
+  .map-wrap .radar-play{ width:44px; height:44px; border-radius:50%; font-size:1.1rem; flex-shrink:0; }
+  .rb-mid{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .map-wrap .radar-time{ text-align:center; font-weight:800; font-size:.98rem; color:#fff; }
+  .map-wrap .radar-time small{ color:#9fb0c8; font-weight:600; margin-inline-start:8px; }
+  .map-wrap .leaflet-control-zoom{ display:none; }
+  .map-wrap .map-status{ bottom:92px; }
   .osm-dark{ filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.92) saturate(.55); }
   .leaflet-container{ background:#0a1120; font-family:"Tajawal","Cairo","IBM Plex Sans Arabic",sans-serif; }
   .leaflet-bar a{ background:#16233b; color:#eef2f8; border-bottom-color:rgba(255,255,255,.08); }
@@ -1060,7 +1105,7 @@
       <div class="mx-brand"><div class="brand-name">مناخ</div><div class="brand-sub">محطة مناخ للفلك والطقس والطوالع</div></div>
     </div>
     <div class="back-row" hidden><h1>الطقس</h1></div>
-    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="now">🌡️ الآن</button><button class="tab" type="button" data-tab="f14">📅 14 يوم 👑</button><button class="tab" type="button" data-tab="map">🗺️ الخريطة</button><button class="tab" type="button" data-tab="sea">🌊 البحر</button></div>
+    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="now">🌡️ الآن</button><button class="tab" type="button" data-tab="f14">📅 14 يوم 👑</button><button class="tab" type="button" data-tab="outing">🏕️ وين نطلع 👑</button><button class="tab" type="button" data-tab="dust">🌪️ الغبار 👑</button><button class="tab" type="button" data-tab="today">📜 مثل اليوم 👑</button><button class="tab" type="button" data-tab="map">🗺️ الخريطة</button><button class="tab" type="button" data-tab="sea">🌊 البحر</button></div>
     <div class="panes">
     <div class="pane" data-pane="now">
     <div class="ticker-wrap" hidden><div class="ticker-track" id="windTicker"><span></span><span></span></div></div>
@@ -1163,6 +1208,9 @@
   
     </div>
     <div class="pane" data-pane="f14"><div id="mx14"></div></div>
+    <div class="pane" data-pane="outing"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">وين أحسن طلعة هالأسبوع: بحر، كشتة بر، وادي، أو جبل — حسب الطقس</p><div id="mxOut"></div></div>
+    <div class="pane" data-pane="dust"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">الغبار في ولايتك الحين وللأيام الجاية، مع تنبيه لما يزيد</p><div id="mxDust"></div></div>
+    <div class="pane" data-pane="today"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">كيف كان الطقس في نفس هذا اليوم من السنين اللي فاتت</p><div id="mxToday"></div></div>
     <div class="pane" data-pane="map">
     <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">رادار الأمطار لآخر ساعتين، ومناطق العواصف الرعدية المتوقعة</p>
     <div class="map-chips">
@@ -1178,11 +1226,12 @@
     <div class="map-wrap" dir="ltr">
       <div id="wxMap"></div>
       <div class="map-status" id="mapStatus" dir="rtl">جاري تحميل الخريطة…</div>
-    </div>
-    <div class="radar-bar" id="radarBar">
-      <button class="radar-play" id="radarPlay" type="button" aria-label="تشغيل الرادار">▶</button>
-      <input type="range" id="radarSlider" min="0" max="0" value="0" aria-label="وقت الرادار" />
-      <div class="radar-time" id="radarTime">--:--</div>
+      <div class="map-vleg" aria-hidden="true"><span>غزير</span><i></i><span>خفيف</span></div>
+      <div class="map-fabs"><button type="button" class="map-fab" id="fabThunder" aria-label="الرعد والبرق">⚡</button><button type="button" class="map-fab" id="fabLocate" aria-label="موقعي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3L14 21z"/></svg></button></div>
+      <div class="radar-bar" id="radarBar" dir="rtl">
+        <button class="radar-play" id="radarPlay" type="button" aria-label="تشغيل الرادار">▶</button>
+        <div class="rb-mid"><div class="radar-time" id="radarTime">--:--</div><input type="range" id="radarSlider" min="0" max="0" value="0" aria-label="وقت الرادار" dir="ltr" /></div>
+      </div>
     </div>
     <div class="owm-legend" id="owmLegend"></div>
     <div class="map-legend">
@@ -1404,7 +1453,7 @@
   <!-- ============ SEASONS SUBPAGE ============ -->
   <section class="page tabbed" id="page-seasons">
     <div class="back-row"><h1>الأنواء والفلك</h1></div>
-    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="anwaa">✦ الأنواء</button><button class="tab" type="button" data-tab="agri">🌾 الزراعة 👑</button><button class="tab" type="button" data-tab="birds">🕊️ الطيور 👑</button><button class="tab" type="button" data-tab="seasons">🍂 الفصول</button><button class="tab" type="button" data-tab="zodiac">♈ الأبراج</button><button class="tab" type="button" data-tab="stars">⭐ النجوم</button><button class="tab" type="button" data-tab="moon">🌙 القمر</button><button class="tab" type="button" data-tab="conj">🪐 الاقترانات</button><button class="tab" type="button" data-tab="meteors">☄️ الشهب</button><button class="tab" type="button" data-tab="space">🛰️ الفضاء</button></div>
+    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="anwaa">✦ الأنواء</button><button class="tab" type="button" data-tab="agri">🌾 الزراعة 👑</button><button class="tab" type="button" data-tab="birds">🕊️ الطيور 👑</button><button class="tab" type="button" data-tab="khareef">🌫️ الخريف 👑</button><button class="tab" type="button" data-tab="seasons">🍂 الفصول</button><button class="tab" type="button" data-tab="zodiac">♈ الأبراج</button><button class="tab" type="button" data-tab="stars">⭐ النجوم</button><button class="tab" type="button" data-tab="moon">🌙 القمر</button><button class="tab" type="button" data-tab="conj">🪐 الاقترانات</button><button class="tab" type="button" data-tab="meteors">☄️ الشهب</button><button class="tab" type="button" data-tab="space">🛰️ الفضاء</button></div>
     <div class="panes">
     <div class="pane" data-pane="anwaa">
     <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">التقويم الفلكي الزراعي التقليدي — 28 نوءًا، كل واحد نجمه ووصفه وإرشاداته الزراعية</p>
@@ -1426,6 +1475,7 @@
     </div>
     <div class="pane" data-pane="agri"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">تقويم الزراعة في عُمان — متى تزرع كل محصول، مع تذكير بداية الموسم</p><div id="mxAgri"></div></div>
     <div class="pane" data-pane="birds"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">هجرة الطيور في عُمان — وش يمر الحين، ومتى، ووين تشوفه</p><div id="mxBirds"></div></div>
+    <div class="pane" data-pane="khareef"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">خريف ظفار — كم باقي، وحالة صلالة الحين، وأحسن أيام الزيارة</p><div id="mxKh"></div></div>
     <div class="pane" data-pane="seasons">
     <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">الأبراج ومنازل القمر لكل فصل — التقويم الفلكي التقليدي</p>
 
@@ -3026,7 +3076,7 @@
       try{ await loadLeaflet(); }
       catch(e){ setStatus('تعذّر تحميل مكتبة الخريطة، تأكد من الاتصال بالإنترنت'); return; }
       if(!$('wxMap').offsetWidth){ setTimeout(openMap, 150); return; } // wait until the tab is really visible
-      try{ buildMap(); applyOwm(); }catch(e){ setStatus('خطأ في الخريطة: ' + (e && e.message ? e.message : e)); return; }
+      try{ buildMap(); applyOwm(); if(map._mxPin){ const pp = cityPos(); map._mxPin.setLatLng([pp.lat, pp.lon]); } }catch(e){ setStatus('خطأ في الخريطة: ' + (e && e.message ? e.message : e)); return; }
       [60, 400, 900].forEach(t => setTimeout(() => map.invalidateSize(), t));
       if(Date.now() - radarLoadedAt > 10*60*1000) loadRadar();
       else if(showRadar) playRadar();
@@ -3041,21 +3091,22 @@
         map.createPane('labelsPane');  map.getPane('labelsPane').style.zIndex = 460; map.getPane('labelsPane').style.pointerEvents = 'none';
         // OpenStreetMap tiles (free, no key) darkened with a CSS filter to match the app
         let baseOk = false, baseErr = 0;
-        const base = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom:11, className:'osm-dark',
-          attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom:11, className:'sat-tiles',
+          attribution:'Imagery &copy; Esri'
         }).addTo(map);
         base.on('tileload', () => { baseOk = true; });
         base.on('tileerror', () => {
           if(baseOk || ++baseErr < 4) return;
           baseOk = true;
           map.removeLayer(base);
-          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom:11, attribution:'Tiles &copy; Esri'
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom:11, className:'osm-dark', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           }).addTo(map);
         });
         map.attributionControl.addAttribution('Radar: <a href="https://www.rainviewer.com/" target="_blank">RainViewer</a> · Weather: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>');
         if(window.ResizeObserver) new ResizeObserver(() => map.invalidateSize()).observe($('wxMap'));
+        addArabicLayer();
         radarGroup = L.layerGroup().addTo(map);
         thunderGroup = L.layerGroup().addTo(map);
         map.on('moveend', () => {
@@ -3064,6 +3115,27 @@
         });
       }
     }
+    // ---- Arabic map: borders, country and city names, and a pin on your city ----
+    const AR_COUNTRIES = [['عُمان',20.6,56.4],['الإمارات\nالعربية المتحدة',23.6,54.0],['السعودية',22.0,47.0],['اليمن',16.0,47.8],['إيران',28.5,56.5],['قطر',25.3,51.2]];
+    const AR_CITIES = [
+      ['مسقط',23.59,58.41,1],['السيب',23.67,58.18,1],['صلالة',17.02,54.09,1],['صحار',24.35,56.75,1],['نزوى',22.93,57.53,1],['صور',22.57,59.53,1],['الدقم',19.66,57.70,1],['خصب',26.18,56.25,1],['البريمي',24.25,55.79,1],['عبري',23.23,56.51,1],['إبراء',22.69,58.53,1],
+      ['بركاء',23.68,57.89,2],['الرستاق',23.39,57.42,2],['ثمريت',17.67,54.03,2],['هيماء',19.96,56.32,2],['مصيرة',20.68,58.87,2],['جعلان بني بو علي',22.02,59.33,2],['سمائل',23.30,57.98,2],['بهلاء',22.97,57.30,2],['شناص',24.74,56.47,2],['السويق',23.85,57.44,2],['مرباط',16.99,54.69,2],
+      ['دبي',25.20,55.27,1],['أبوظبي',24.45,54.38,1],['العين',24.21,55.74,1],['الدوحة',25.29,51.53,1]
+    ];
+    function addArabicLayer(){
+      fetch('borders.json').then(r => r.json()).then(g => {
+        L.geoJSON(g, { interactive:false, style:{ color:'#d7c6ea', weight:1.3, opacity:.75, fill:false } }).addTo(map);
+      }).catch(() => {});
+      const countries = L.layerGroup().addTo(map), big = L.layerGroup().addTo(map), small = L.layerGroup();
+      AR_COUNTRIES.forEach(([n, la, lo]) => L.marker([la, lo], { interactive:false, icon:L.divIcon({ className:'', html:`<div class="ar-lbl country">${n.replace('\n','<br>')}</div>`, iconSize:[0,0] }) }).addTo(countries));
+      AR_CITIES.forEach(([n, la, lo, rank]) => L.marker([la, lo], { interactive:false, icon:L.divIcon({ className:'', html:`<div style="position:relative"><div class="ar-dot" style="position:absolute;left:-5px;top:-5px"></div><div class="ar-lbl ${rank === 1 ? 'city' : 'town'}" style="position:absolute;left:0;top:-16px">${n}</div></div>`, iconSize:[0,0] }) }).addTo(rank === 1 ? big : small));
+      const zoomLabels = () => { const z = map.getZoom(); if(z >= 7) small.addTo(map); else map.removeLayer(small); if(z >= 5) big.addTo(map); else map.removeLayer(big); if(z <= 8) countries.addTo(map); else map.removeLayer(countries); };
+      map.on('zoomend', zoomLabels); zoomLabels();
+      const p = cityPos();
+      map._mxPin = L.marker([p.lat, p.lon], { interactive:false, zIndexOffset:1000, icon:L.divIcon({ className:'', iconSize:[34,42], iconAnchor:[17,40],
+        html:'<svg class="star-pin" viewBox="0 0 34 42"><path d="M17 41C17 41 2 25 2 15A15 15 0 0 1 32 15C32 25 17 41 17 41Z" fill="#b57edc" stroke="#fff" stroke-width="1.5"/><path d="M17 7.5l2.4 5 5.4.6-4 3.7 1.1 5.3L17 19.4l-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#fff"/></svg>' }) }).addTo(map);
+    }
+
     window.addEventListener('error', e => {
       if($('page-weather').classList.contains('active') && $('page-weather')._tabs && $('page-weather')._tabs.current() === 'map')
         setStatus('خطأ: ' + (e.message || 'غير معروف'));
@@ -3109,8 +3181,7 @@
       if(showRadar && !radarGroup.hasLayer(frameLayer(nxt))) radarGroup.addLayer(nxt.layer);
       const d = new Date(radarFrames[radarIdx].time * 1000);
       const ago = Math.round((Date.now() - d.getTime()) / 60000);
-      $('radarTime').textContent = hhmm(d);
-      $('radarTime').title = ago <= 10 ? 'الآن' : ('قبل ' + ago + ' دقيقة');
+      $('radarTime').innerHTML = (ago <= 10 ? 'الآن' : ago < 60 ? 'قبل ' + ago + ' دقيقة' : 'قبل ' + Math.floor(ago / 60) + ' س ' + (ago % 60 ? (ago % 60) + ' د' : '')) + '<small>' + hhmm(d) + '</small>';
       $('radarSlider').value = radarIdx;
     }
     function playRadar(){
@@ -3189,6 +3260,8 @@
       showThunder = !showThunder; e.currentTarget.classList.toggle('on', showThunder);
       if(showThunder) loadThunder(); else { thunderGroup && thunderGroup.clearLayers(); setStatus(''); }
     });
+    $('fabLocate').addEventListener('click', () => $('chipLocate').click());
+    $('fabThunder').addEventListener('click', () => { $('chipThunder').click(); $('fabThunder').classList.toggle('off', !showThunder); });
     $('chipLocate').addEventListener('click', () => {
       if(!map) return;
       if(!navigator.geolocation){ showToast('تحديد الموقع غير مدعوم في هذا المتصفح'); return; }
@@ -4910,6 +4983,10 @@
       ['🌾','تقويم الزراعة العُماني','متى تزرع كل محصول في عُمان، مع تذكير يوصلك أول الموسم'],
       ['📅','توقعات 14 يوم','الحرارة والمطر والرياح لأسبوعين قدّام لولايتك'],
       ['🕊️','هجرة الطيور','وش يمر على عُمان كل موسم، ومتى، ووين تشوفه'],
+      ['🏕️','وين نطلع؟','تقييم البحر والبر والوادي والجبل لكل يوم، ومخطط الويكند'],
+      ['🌪️','الغبار والعواصف الرملية','مؤشر الغبار لولايتك، مع تنبيه لما يزيد'],
+      ['🌫️','متتبّع خريف ظفار','كم باقي على الخريف، وحالة صلالة، وأحسن أيام الزيارة'],
+      ['📜','مثل هذا اليوم','الطقس في نفس اليوم قبل سنة و5 و10 سنوات، والأرقام القياسية'],
       ['🔔','تنبيهات الزراعة','إشعار بداية موسم كل محصول تختاره، حتى والتطبيق مقفل'],
       ['💛','تدعم تطبيق عُماني','وكل المميزات الحالية تظل مجانية'],
     ];
@@ -5100,14 +5177,172 @@
         <p class="agri-note">التوقعات البعيدة (بعد 7 أيام) تقريبية وتتغير — راجعها كل يوم.</p></div>`;
     }
 
+
+    // ================= مزايا برو: وين نطلع، الغبار، الخريف، مثل اليوم =================
+    const cityLL = () => { const c = (typeof selectedCityRef !== 'undefined' && selectedCityRef) || {}; return { lat: typeof c.lat === 'number' ? c.lat : 23.588, lon: typeof c.lon === 'number' ? c.lon : 58.383, name: c.name || 'مسقط' }; };
+    const JC = {};
+    async function getJSON(key, url, ttl){ const c = JC[key]; if(c && Date.now() - c.t < (ttl || 30 * 60 * 1000)) return c.d; const d = await (await fetch(url)).json(); if(d && d.error) throw new Error(d.reason || 'api'); JC[key] = { t:Date.now(), d }; return d; }
+    const fDay = new Intl.DateTimeFormat('ar-u-nu-latn', { weekday:'short' });
+    const fDate = new Intl.DateTimeFormat('ar-u-nu-latn', { day:'numeric', month:'long' });
+    const ten = x => Math.max(0, Math.min(10, Math.round(x)));
+    const LV = v => v >= 8 ? ['#3fc58a','ممتاز'] : v >= 6 ? ['#a8e063','حلو'] : v >= 4 ? ['#ffd36b','مقبول'] : ['#ff8a8a','مو مناسب'];
+    const isWE = t => { const g = new Date(t + 'T12:00:00').getDay(); return g === 5 || g === 6; };
+    const loading = t => `<div class="card"><p class="agri-empty">${t || 'جارٍ التحميل…'}</p></div>`;
+    const failed = '<div class="card"><p class="agri-empty">تعذّر التحميل — تأكد من الإنترنت وحاول مرة ثانية.</p></div>';
+    const dailyMax = (times, vals) => { const m = {}; times.forEach((t, i) => { const d = t.slice(0, 10), v = vals[i]; if(v != null) m[d] = Math.max(m[d] || 0, v); }); return m; };
+
+    // ---------- 🏕️ وين نطلع؟ ----------
+    const ACTS = [
+      { k:'beach', ic:'🏖️', n:'البحر', f:(d, i, x) => { let s = 10; const t = d.temperature_2m_max[i], w = d.wind_speed_10m_max[i], p = d.precipitation_probability_max[i] || 0;
+          if(t > 34) s -= (t - 34) * 1; if(t < 22) s -= (22 - t) * .6; if(w > 20) s -= (w - 20) * .25; if(p >= 40) s -= 3; if((x.dust || 0) > 150) s -= 2; return ten(s); } },
+      { k:'desert', ic:'⛺', n:'كشتة بر', f:(d, i, x) => { let s = 10; const lo = d.temperature_2m_min[i], hi = d.temperature_2m_max[i], w = d.wind_speed_10m_max[i], p = d.precipitation_probability_max[i] || 0;
+          if(lo > 26) s -= (lo - 26) * .8; if(hi > 36) s -= (hi - 36) * .6; if(lo < 10) s -= (10 - lo) * .5; if(w > 25) s -= (w - 25) * .3; if((x.dust || 0) > 150) s -= 3; if(p >= 40) s -= 3; return ten(s); } },
+      { k:'wadi', ic:'🏞️', n:'الأودية', f:(d, i) => { let s = 10; const hi = d.temperature_2m_max[i], p = d.precipitation_probability_max[i] || 0;
+          if(hi > 38) s -= (hi - 38) * .7; if(hi < 20) s -= 1; if(p >= 30) s = Math.min(s, 1); return ten(s); } },
+      { k:'mount', ic:'⛰️', n:'الجبل الأخضر', mount:true, f:(d, i) => { let s = 10; const hi = d.temperature_2m_max[i], lo = d.temperature_2m_min[i], w = d.wind_speed_10m_max[i], p = d.precipitation_probability_max[i] || 0, c = d.weather_code[i];
+          if(hi > 30) s -= (hi - 30) * .7; if(lo < 5) s -= (5 - lo) * .5; if(w > 35) s -= (w - 35) * .2; if(p >= 40) s -= 3; if(c >= 95) s -= 5; return ten(s); } },
+    ];
+    async function paintOuting(){
+      const el = $('mxOut'); if(!el) return;
+      if(!P.on){ el.innerHTML = lockHTML('🏕️', 'وين نطلع؟', 'تقييم من 10 للبحر والبر والوادي والجبل لكل يوم من الأسبوع، ومخطط الويكند.'); return; }
+      const c = cityLL(); el.innerHTML = loading('جارٍ حساب أحسن الطلعات…');
+      try{
+        const q = '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&forecast_days=7&wind_speed_unit=kmh&timezone=auto';
+        const [a, m, aq] = await Promise.all([
+          getJSON('o' + c.lat + c.lon, 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + q),
+          getJSON('mount', 'https://api.open-meteo.com/v1/forecast?latitude=23.07&longitude=57.66' + q),
+          getJSON('aq' + c.lat + c.lon, 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + c.lat + '&longitude=' + c.lon + '&hourly=dust,pm10&current=dust,pm10&forecast_days=5&timezone=auto').catch(() => null)
+        ]);
+        const dd = aq && aq.hourly ? dailyMax(aq.hourly.time, aq.hourly.dust) : {};
+        const days = a.daily.time;
+        const sc = ACTS.map(A => ({ A, v: days.map((t, i) => A.f(A.mount ? m.daily : a.daily, i, { dust: dd[t] })) }));
+        const today = sc.map(o => ({ A:o.A, v:o.v[0] })).sort((x, y) => y.v - x.v)[0];
+        const we = []; days.forEach((t, i) => { if(isWE(t)) sc.forEach(o => we.push({ A:o.A, v:o.v[i], t })); }); we.sort((x, y) => y.v - x.v);
+        const rain = days.some((t, i) => (a.daily.precipitation_probability_max[i] || 0) >= 30);
+        el.innerHTML = `<div class="card"><div class="card-head"><h2>⭐ أحسن طلعة</h2></div>
+            <div class="sc-row"><span class="sc-ic">${today.A.ic}</span><span class="sc-n"><b>اليوم: ${today.A.n}</b><small>${LV(today.v)[1]} — ${esc(c.name)}</small></span><span class="sc-big" style="background:${LV(today.v)[0]}">${today.v}</span></div>
+            ${we[0] ? `<div class="sc-row"><span class="sc-ic">${we[0].A.ic}</span><span class="sc-n"><b>الويكند: ${we[0].A.n} — ${fDay.format(new Date(we[0].t + 'T12:00:00'))}</b><small>${LV(we[0].v)[1]}</small></span><span class="sc-big" style="background:${LV(we[0].v)[0]}">${we[0].v}</span></div>` : ''}
+            ${rain ? '<div class="warn-box">⚠️ فيه احتمال أمطار هالأسبوع. <b>لا تدخل الأودية ولا تقطعها وقت الجريان</b>، وتابع تنبيهات الأرصاد العُمانية الرسمية.</div>' : ''}</div>
+          <div class="card"><div class="card-head"><h2>📅 الأسبوع كامل</h2></div>
+            ${sc.map(o => `<div class="sc-row" style="display:block"><div style="display:flex;align-items:center;gap:10px"><span class="sc-ic">${o.A.ic}</span><span class="sc-n"><b>${o.A.n}</b>${o.A.mount ? '<small>توقعات الجبل الأخضر</small>' : `<small>${esc(c.name)}</small>`}</span></div>
+              <div class="sc-days">${days.map((t, i) => `<span class="${isWE(t) ? 'we' : ''}" style="background:${LV(o.v[i])[0]}">${o.v[i]}<i>${i === 0 ? 'اليوم' : fDay.format(new Date(t + 'T12:00:00'))}</i></span>`).join('')}</div></div>`).join('')}
+            <p class="agri-note">التقييم من 10 حسب الحرارة والرياح والأمطار والغبار. الإطار الأصفر = الويكند (الجمعة والسبت).</p></div>`;
+      }catch(e){ el.innerHTML = failed; }
+    }
+
+    // ---------- 🌪️ الغبار ----------
+    const DL = v => v >= 400 ? ['#d8455a','عاصفة غبارية 🌪️','ابق في البيت وسكّر الشبابيك. لا تسوق إلا للضرورة، والرؤية ممكن تكون ضعيفة جداً.'] :
+      v >= 150 ? ['#ff8a4c','غبار كثيف 😷','أصحاب الربو والحساسية: خلّوا البخاخ قريب والبسوا كمام برا البيت.'] :
+      v >= 50 ? ['#ffd36b','غبار خفيف','الجو مغبّر شوي؛ أصحاب الحساسية ينتبهون.'] : ['#3fc58a','الجو صافي ✨','ما فيه غبار يُذكر الحين.'];
+    const dustOn = () => { try{ return localStorage.getItem('manakh_dust_alert') === '1'; }catch(e){ return false; } };
+    async function scheduleDust(aq){
+      const L = LN(); if(!L) return;
+      const ids = [{ id:9200 }, { id:9201 }, { id:9202 }, { id:9203 }];
+      try{ await L.cancel({ notifications:ids }); }catch(e){}
+      if(!P.on || !dustOn() || !aq || !aq.hourly) return;
+      try{ if((await L.checkPermissions()).display !== 'granted') return; }catch(e){ return; }
+      const now = Date.now(), list = [], seen = {};
+      aq.hourly.time.forEach((t, i) => { const v = aq.hourly.dust[i], d = t.slice(0, 10), at = new Date(t).getTime() - 60 * 60 * 1000;
+        if(v >= 150 && at > now + 5 * 60 * 1000 && !seen[d] && list.length < 4){ seen[d] = 1; const L2 = DL(v);
+          list.push({ id:9200 + list.length, title:'🌪️ ' + L2[1].replace(/ [^ ]+$/, '') + ' متوقع في ' + cityLL().name, body:'بعد ساعة تقريباً. ' + L2[2], schedule:{ at:new Date(at) } }); } });
+      try{ if(list.length) await L.schedule({ notifications:list }); }catch(e){}
+    }
+    async function paintDust(){
+      const el = $('mxDust'); if(!el) return;
+      if(!P.on){ el.innerHTML = lockHTML('🌪️', 'الغبار والعواصف الرملية', 'مؤشر الغبار لولايتك الحين ولثلاث أيام، مع إشعار قبل ما يزيد الغبار.'); return; }
+      const c = cityLL(); el.innerHTML = loading();
+      try{
+        const aq = await getJSON('aq' + c.lat + c.lon, 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + c.lat + '&longitude=' + c.lon + '&hourly=dust,pm10&current=dust,pm10&forecast_days=5&timezone=auto');
+        const cur = Math.round((aq.current && aq.current.dust) || 0), pm = Math.round((aq.current && aq.current.pm10) || 0), L0 = DL(cur);
+        const nowIso = new Date().toISOString().slice(0, 13);
+        let st = aq.hourly.time.findIndex(t => t.slice(0, 13) >= nowIso.slice(0, 13)); if(st < 0) st = 0;
+        const hrs = aq.hourly.time.slice(st, st + 72), vals = aq.hourly.dust.slice(st, st + 72), mx = Math.max(200, ...vals.map(v => v || 0));
+        const peak = vals.reduce((b, v, i) => (v || 0) > b.v ? { v:v || 0, i } : b, { v:0, i:0 });
+        el.innerHTML = `<div class="card dust-hero"><div class="dv" style="color:${L0[0]}">${cur}</div><small style="color:var(--text-3)">ميكروغرام/م³ غبار · PM10 ${pm}</small>
+            <div class="dl" style="color:${L0[0]}">${L0[1]}</div><p>${L0[2]}</p></div>
+          <div class="card"><div class="card-head"><h2>📈 الثلاث أيام الجاية — ${esc(c.name)}</h2></div>
+            <div class="dust-bars">${vals.map(v => `<i style="height:${Math.max(3, (v || 0) / mx * 100)}%;background:${DL(v || 0)[0]}"></i>`).join('')}</div>
+            <div class="dust-axis"><span>الحين</span><span>بعد يوم</span><span>بعد يومين</span><span>بعد 3 أيام</span></div>
+            <p class="agri-note" style="margin-top:10px">${peak.v >= 150 ? `⚠️ أعلى غبار متوقع ${fDay.format(new Date(hrs[peak.i]))} الساعة ${new Date(hrs[peak.i]).getHours()}:00 (${Math.round(peak.v)})` : '✅ ما فيه غبار كثيف متوقع في الثلاث أيام الجاية.'}</p></div>
+          <div class="card"><button type="button" class="mx-toggle ${dustOn() ? 'on' : ''}" id="dustTg"><span>🔔 نبّهني قبل الغبار الكثيف<small>إشعار قبلها بساعة تقريباً، حتى والتطبيق مقفل</small></span><span class="sw"></span></button>
+            <p class="agri-note">التنبيهات تتحدّث كل ما تفتح مناخ، فافتحه مرة كل كم يوم. والبيانات توقعات عددية تقريبية، وللتحذيرات الرسمية تابع الأرصاد العُمانية.</p></div>
+          <div class="card"><div class="card-head"><h2>😷 نصايح وقت الغبار</h2></div>
+            <div class="agri-row"><span class="agri-e">🏠</span><span class="agri-n"><b>سكّر الشبابيك</b><small>وشغّل المكيف على تدوير الهواء الداخلي.</small></span></div>
+            <div class="agri-row"><span class="agri-e">💨</span><span class="agri-n"><b>أصحاب الربو والحساسية</b><small>البخاخ قريب، وكمام N95 برا البيت، وقلّل الرياضة في الخارج.</small></span></div>
+            <div class="agri-row"><span class="agri-e">🚗</span><span class="agri-n"><b>السواقة</b><small>خفّف السرعة، وشغّل الأنوار الأمامية، وخلّ مسافة أمان أكبر.</small></span></div></div>`;
+        $('dustTg').onclick = async () => { const on = !dustOn(); try{ localStorage.setItem('manakh_dust_alert', on ? '1' : '0'); }catch(e){}
+          if(on){ const ok = await askNotif(); showToast(ok || !NATIVE ? '🔔 بننبهك قبل الغبار الكثيف' : 'فعّل الإشعارات لمناخ من إعدادات الآيفون'); } else showToast('تم إيقاف تنبيه الغبار');
+          paintDust(); scheduleDust(aq); };
+        scheduleDust(aq);
+      }catch(e){ el.innerHTML = failed; }
+    }
+
+    // ---------- 🌫️ خريف ظفار ----------
+    const KH = y => [new Date(y, 5, 21), new Date(y, 8, 21)];
+    async function paintKhareef(){
+      const el = $('mxKh'); if(!el) return;
+      if(!P.on){ el.innerHTML = lockHTML('🌫️', 'متتبّع خريف ظفار', 'عدّاد بداية الخريف، وحالة صلالة كل يوم، وأحسن أيام الزيارة.'); return; }
+      const now = new Date(), y = now.getFullYear(); let [a, b] = KH(y); let st;
+      if(now > b){ [a, b] = KH(y + 1); }
+      const day = 864e5, inS = now >= a && now <= b;
+      const head = inS ? `<div class="kh-count"><div class="n">${Math.ceil((b - now) / day)}</div><h3>يوم باقي على نهاية الخريف 🌧️</h3><p>الخريف الحين في ظفار — اليوم ${Math.floor((now - a) / day) + 1} من ${Math.round((b - a) / day)}</p><div class="kh-bar"><i style="width:${((now - a) / (b - a) * 100).toFixed(0)}%"></i></div></div>`
+        : `<div class="kh-count"><div class="n">${Math.ceil((a - now) / day)}</div><h3>يوم باقي على الخريف 🌫️</h3><p>يبدأ الخريف تقريباً ${fDate.format(a)} ويستمر لين ${fDate.format(b)}</p></div>`;
+      el.innerHTML = `<div class="card">${head}</div>` + loading('جارٍ تحميل طقس صلالة…');
+      try{
+        const d = await getJSON('salalah', 'https://api.open-meteo.com/v1/forecast?latitude=17.02&longitude=54.09&current=temperature_2m,relative_humidity_2m,cloud_cover,precipitation,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&forecast_days=7&timezone=auto');
+        const cu = d.current, wx = WX(cu.weather_code);
+        const kv = i => { const c = d.daily.weather_code[i], t = d.daily.temperature_2m_max[i]; let s = 5; if([1,2,3,45,48,51,53,55,61].includes(c)) s += 3; if(t >= 22 && t <= 29) s += 2; if(c >= 63 && c !== 80) s -= 2; if(c >= 95) s -= 4; return ten(s); };
+        const best = d.daily.time.map((t, i) => ({ t, v:kv(i), i })).sort((x, y) => y.v - x.v).slice(0, 2);
+        el.innerHTML = `<div class="card">${head}</div>
+          <div class="card"><div class="card-head"><h2>📍 صلالة الحين</h2></div>
+            <div class="sc-row"><span class="sc-ic">${wx[0]}</span><span class="sc-n"><b>${Math.round(cu.temperature_2m)}° — ${wx[1]}</b><small>الرطوبة ${cu.relative_humidity_2m}% · الغيوم ${cu.cloud_cover}%${cu.precipitation > 0 ? ' · رذاذ ' + cu.precipitation + ' مم' : ''}</small></span></div></div>
+          <div class="card"><div class="card-head"><h2>📅 الأسبوع في صلالة</h2></div>
+            ${d.daily.time.map((t, i) => { const w = WX(d.daily.weather_code[i]); return `<div class="td-row"><span><b>${i === 0 ? 'اليوم' : fDay.format(new Date(t + 'T12:00:00'))} ${w[0]}</b><small>${w[1]}${d.daily.precipitation_sum[i] > 0 ? ' · ' + d.daily.precipitation_sum[i] + ' مم' : ''}</small></span><span class="td-v"><span class="hi">${Math.round(d.daily.temperature_2m_max[i])}°</span><span class="lo">${Math.round(d.daily.temperature_2m_min[i])}°</span></span></div>`; }).join('')}
+            ${inS ? `<p class="agri-note">⭐ أحسن أيام للزيارة هالأسبوع: <b>${best.map(x => x.i === 0 ? 'اليوم' : fDay.format(new Date(x.t + 'T12:00:00'))).join(' و ')}</b> — غيوم ورذاذ وجو معتدل.</p>` : ''}</div>
+          <div class="card"><div class="card-head"><h2>🧭 نصايح الخريف</h2></div>
+            <div class="agri-row"><span class="agri-e">🌫️</span><span class="agri-n"><b>الضباب في الجبال</b><small>خفّف السرعة وشغّل الأنوار في الطرق الجبلية، والرؤية ممكن تنعدم فجأة.</small></span></div>
+            <div class="agri-row"><span class="agri-e">🏞️</span><span class="agri-n"><b>أماكن مشهورة</b><small>وادي دربات، عين رزات، المغسيل، جبل سمحان — والأحسن تروح الصبح قبل الزحمة.</small></span></div>
+            <div class="agri-row"><span class="agri-e">🌊</span><span class="agri-n"><b>البحر هايج في الخريف</b><small>الأمواج والتيارات قوية؛ لا تسبح، وانتبه عند الصخور.</small></span></div></div>`;
+      }catch(e){ el.innerHTML = `<div class="card">${head}</div>` + failed; }
+    }
+
+    // ---------- 📜 مثل هذا اليوم ----------
+    async function paintToday(){
+      const el = $('mxToday'); if(!el) return;
+      if(!P.on){ el.innerHTML = lockHTML('📜', 'مثل هذا اليوم', 'كيف كان الطقس في نفس اليوم قبل سنة و5 و10 و20 سنة، والأرقام القياسية لولايتك.'); return; }
+      const c = cityLL(), now = new Date(), Y = now.getFullYear(), mm = String(now.getMonth() + 1).padStart(2, '0'), dd = String(now.getDate()).padStart(2, '0');
+      el.innerHTML = loading('جارٍ البحث في سجلات الطقس…');
+      try{
+        const h = await getJSON('hist' + c.lat + c.lon, 'https://archive-api.open-meteo.com/v1/archive?latitude=' + c.lat + '&longitude=' + c.lon + '&start_date=1990-01-01&end_date=' + (Y - 1) + '-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto', 24 * 3600 * 1000);
+        const D = h.daily, idx = {}; D.time.forEach((t, i) => idx[t] = i);
+        const at = y => { const i = idx[y + '-' + mm + '-' + dd]; return i == null ? null : { y, hi:D.temperature_2m_max[i], lo:D.temperature_2m_min[i], r:D.precipitation_sum[i] }; };
+        const ago = [1, 5, 10, 20, 30].map(n => at(Y - n)).filter(x => x && x.hi != null);
+        const md0 = (now.getMonth() + 1) * 100 + now.getDate(), near = [];
+        D.time.forEach((t, i) => { const m = +t.slice(5, 7), d2 = +t.slice(8, 10), x = m * 100 + d2; if(Math.abs(x - md0) <= 3 && D.temperature_2m_max[i] != null) near.push({ t, hi:D.temperature_2m_max[i], lo:D.temperature_2m_min[i], r:D.precipitation_sum[i] || 0 }); });
+        const hot = near.reduce((b, x) => x.hi > b.hi ? x : b, near[0]), cold = near.reduce((b, x) => x.lo < b.lo ? x : b, near[0]), wet = near.reduce((b, x) => x.r > b.r ? x : b, near[0]);
+        const avg = near.reduce((s, x) => s + x.hi, 0) / (near.length || 1);
+        const yr = t => t.slice(0, 4);
+        el.innerHTML = `<div class="card"><div class="card-head"><h2>📜 ${fDate.format(now)} في ${esc(c.name)}</h2></div>
+            ${ago.map(x => `<div class="td-row"><span><b>قبل ${Y - x.y === 1 ? 'سنة' : (Y - x.y) + ' سنة'}</b><small>${x.y}${x.r > 0.2 ? ' · 🌧️ ' + x.r.toFixed(1) + ' مم' : ''}</small></span><span class="td-v"><span class="hi">${Math.round(x.hi)}°</span><span class="lo">${Math.round(x.lo)}°</span></span></div>`).join('')}
+            <p class="agri-note">متوسط العظمى في هذي الأيام: <b>${Math.round(avg)}°</b></p></div>
+          ${near.length ? `<div class="card"><div class="card-head"><h2>🏆 الأرقام القياسية (هذا الأسبوع من السنة، منذ 1990)</h2></div>
+            <div class="td-row"><span><b>🔥 أحر يوم</b><small>${fDate.format(new Date(hot.t + 'T12:00:00'))} ${yr(hot.t)}</small></span><span class="td-v"><span class="hi">${Math.round(hot.hi)}°</span></span></div>
+            <div class="td-row"><span><b>❄️ أبرد ليلة</b><small>${fDate.format(new Date(cold.t + 'T12:00:00'))} ${yr(cold.t)}</small></span><span class="td-v"><span class="lo">${Math.round(cold.lo)}°</span></span></div>
+            ${wet.r > 0.5 ? `<div class="td-row"><span><b>🌧️ أكثر مطر</b><small>${fDate.format(new Date(wet.t + 'T12:00:00'))} ${yr(wet.t)}</small></span><span class="td-v">${wet.r.toFixed(1)} مم</span></div>` : ''}</div>` : ''}
+          <p class="agri-note">البيانات من سجلات الطقس التاريخية (إعادة تحليل ERA5 عبر Open-Meteo)، وممكن تختلف شوي عن محطات الأرصاد.</p>`;
+      }catch(e){ el.innerHTML = failed; }
+    }
+    const lazy = { outing:paintOuting, dust:paintDust, today:paintToday, khareef:paintKhareef };
+
     // ---------- الربط بالصفحات ----------
     function paint14Pane(){ const el = $('mx14'); if(!el) return; if(!P.on){ el.innerHTML = lockHTML('📅', 'توقعات 14 يوم', 'الحرارة والمطر والرياح لأسبوعين قدّام لولايتك — خطط لرحلتك ومزرعتك.'); return; } f14.key = ''; load14(); }
     function paintRow(){ const r = $('rowPro'); if(r) r.querySelector('.name').innerHTML = FREE ? 'مناخ برو <small style="color:#7be8ab">🎁 مجاني الحين</small>' : P.on ? 'مناخ برو <small style="color:#7be8ab">مفعّل ✓</small>' : 'مناخ برو <small>تقويم الزراعة · توقعات 14 يوم</small>'; }
-    function paintAll(){ paintAgri(); paintBirds(); paint14Pane(); paintRow(); paintWall(); }
+    function paintAll(){ paintAgri(); paintBirds(); paint14Pane(); paintRow(); paintWall(); ['mxOut','mxDust','mxToday','mxKh'].forEach((id, k) => { const el = $(id); if(el && (!P.on || el.innerHTML)) [paintOuting, paintDust, paintToday, paintKhareef][k](); }); }
     document.addEventListener('click', e => { if(e.target.closest('[data-mx-pro], #rowPro')) openWall(); });
-    document.addEventListener('tabchange', e => { const d = e.detail || {}; if(d.page === 'page-weather' && d.tab === 'f14' && P.on) load14(); });
+    document.addEventListener('tabchange', e => { const d = e.detail || {}; if(d.page === 'page-weather' && d.tab === 'f14' && P.on) load14(); if(lazy[d.tab]) lazy[d.tab](); });
     if(typeof selectCity === 'function'){ const prev = selectCity; selectCity = function(c){ prev(c); f14.key = ''; const sec = $('page-weather'); if(P.on && sec && sec._tabs && sec._tabs.current() === 'f14') load14(); }; }
     paintAll(); if(!FREE) initStore(); if(P.on) setTimeout(scheduleAgri, 3000);
+    if(P.on && NATIVE && dustOn()) setTimeout(async () => { try{ const c = cityLL(); scheduleDust(await getJSON('aq' + c.lat + c.lon, 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + c.lat + '&longitude=' + c.lon + '&hourly=dust,pm10&current=dust,pm10&forecast_days=5&timezone=auto')); }catch(e){} }, 5000);
   })();
 
   // ---------- iPhone app (Capacitor): real notifications scheduled ahead, so they arrive even when the app is closed ----------
@@ -5246,7 +5481,7 @@
         if(!notifOn) return;
         const list = [];
         // حد أبل ٦٤ إشعار معلّق: نحسب اللي محجوز لتذكير الزراعة، والباقي نوزعه على الأقرب وقتاً
-        const agri = (pend.notifications || []).filter(n => n.id >= 9100 && n.id < 9200).length;
+        const agri = (pend.notifications || []).filter(n => n.id >= 9100 && n.id < 9220).length;
         const room = Math.max(10, 62 - agri);
         if(manakhAlertOn('prayer') && window.manakhPrayerUpcoming){
           // الصلاة محلية (دقيقة بالثانية) — لين ١٢ يوم قدّام، عشان توصل حتى لو ما فتحت التطبيق أيام
