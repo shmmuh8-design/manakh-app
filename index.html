@@ -455,6 +455,9 @@
   .mapx-top .map-chips{ margin:0; flex:1; min-width:0; }
   .mapx-top .map-chip{ background:rgba(12,18,32,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#e6ecf5; border-color:rgba(255,255,255,.14); }
   .mapx-top .map-chip.on{ color:#06232a; background:linear-gradient(150deg,#7af0da,#2bb6c9); border-color:transparent; }
+  .mapx-top .map-chip.on.clouds{ background:linear-gradient(150deg,#e9eef7,#b9c6dc); color:#14213a; }
+  .fc-bolt{ position:absolute; transform:translate(-50%,-50%); font-size:20px; filter:drop-shadow(0 0 4px rgba(255,220,60,.9)); animation:boltBlink 1.4s infinite; pointer-events:none; }
+  @keyframes boltBlink{ 0%,100%{opacity:1} 50%{opacity:.35} }
   .mapx-top .map-chip.on.thunder{ background:linear-gradient(150deg,#ffe27a,#ffb066); }
   .mapx-top .map-chip.on.owm{ background:linear-gradient(150deg,#b9a6ff,#6f7bff); color:#0b1030; }
   #page-map .map-fabs{ top:auto; transform:none; bottom:calc(env(safe-area-inset-bottom,0px) + 200px); }
@@ -479,7 +482,7 @@
   .ar-dot{ display:block; width:8px; height:8px; border-radius:50%; background:#fff; border:2px solid #1b2b44; box-sizing:border-box; }
   .star-pin{ width:34px; height:42px; filter:drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
   .map-vleg{ position:absolute; z-index:500; top:50%; inset-inline-end:8px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(12,18,32,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:14px; padding:8px 6px; font-size:.72rem; color:#dfe6f2; font-weight:700; }
-  .map-vleg i{ width:10px; height:150px; border-radius:6px; background:linear-gradient(180deg,#e0203a,#ff7a1a,#ffe066,#1b3fd6,#2f86ff,#8ad0ff); }
+  .map-vleg i{ width:10px; height:150px; border-radius:6px; background:linear-gradient(180deg,#c8288c,#e1462d,#f5a032,#f0dc46,#1e6932,#468c50,#78d26e); }
   .map-fabs{ position:absolute; z-index:500; inset-inline-start:10px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:1px; background:rgba(12,18,32,.78); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:16px; overflow:hidden; }
   .map-fab{ width:50px; height:50px; border:0; background:transparent; color:#fff; font-size:1.35rem; display:grid; place-items:center; cursor:pointer; }
   .map-fab + .map-fab{ border-top:1px solid rgba(255,255,255,.12); }
@@ -1271,10 +1274,10 @@
   <section class="page" id="page-map">
 
     <div class="mapx-top"><button class="mapx-menu" type="button" onclick="showPage('page-settings')" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><div class="map-chips">
-      <button class="map-chip on" id="chipRadar" type="button">🌧️ رادار الأمطار</button>
+      <button class="map-chip on" id="chipRadar" type="button">🌧️ الأمطار</button>
       <button class="map-chip on thunder" id="chipThunder" type="button">⚡ الرعد والبرق</button>
-      <button class="map-chip" type="button" data-owm="clouds_new">☁️ السحب</button>
-      <button class="map-chip" type="button" data-owm="precipitation_new">💧 الأمطار المتوقعة</button>
+      <button class="map-chip on clouds" id="chipClouds" type="button">☁️ السحب</button>
+      
       <button class="map-chip" type="button" data-owm="temp_new">🌡️ الحرارة</button>
       <button class="map-chip" type="button" data-owm="wind_new">💨 الرياح</button>
       <button class="map-chip" type="button" data-owm="pressure_new">🔽 الضغط</button>
@@ -3179,24 +3182,99 @@
         setStatus('خطأ: ' + (e.message || 'غير معروف'));
     });
 
-    // ---- radar (RainViewer, last 2 hours) ----
+    // ---- rain map: real radar (RainViewer, last 2h) + forecast rain, clouds and lightning (Open-Meteo, next 12h) ----
+    const FC = { s:11, n:31, w:42, e:67, dx:0.8, rows:28 };
+    const mercY = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+    const invY = y => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
+    let fcData = null, fcAt = 0, fcRain = [], fcCloud = [], fcBolts = [], fcGroup = null, cloudGroup = null, showClouds = true;
+    const RAIN_STEPS = [[0.1,[120,210,110,.55]],[0.4,[70,180,80,.7]],[1,[40,140,60,.78]],[2.5,[30,105,50,.82]],[4,[240,220,70,.85]],[7,[245,160,50,.88]],[12,[225,70,45,.9]],[25,[200,40,140,.92]]];
+    function rainRGBA(v){ let c = null; for(const [t, col] of RAIN_STEPS){ if(v >= t) c = col; } return c; }
+    function gridPts(){
+      const lons = [], lats = [];
+      for(let lo = FC.w; lo <= FC.e + 1e-6; lo += FC.dx) lons.push(+lo.toFixed(2));
+      const y0 = mercY(FC.n), y1 = mercY(FC.s);
+      for(let r = 0; r < FC.rows; r++) lats.push(+invY(y0 + (y1 - y0) * r / (FC.rows - 1)).toFixed(2));
+      return { lons, lats };
+    }
+    async function fetchFc(){
+      if(fcData && Date.now() - fcAt < 30 * 60 * 1000) return fcData;
+      const { lons, lats } = gridPts(), pts = [];
+      lats.forEach(la => lons.forEach(lo => pts.push([la, lo])));
+      const out = new Array(pts.length);
+      const chunks = [];
+      for(let i = 0; i < pts.length; i += 100) chunks.push(i);
+      await Promise.all(chunks.map(async i => {
+        const part = pts.slice(i, i + 100);
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + part.map(p => p[0]).join(',') + '&longitude=' + part.map(p => p[1]).join(',') +
+          '&hourly=precipitation,cloud_cover,weather_code&forecast_hours=13&timezone=GMT';
+        const r = await fetch(url); if(!r.ok) throw new Error('fc ' + r.status);
+        let j = await r.json(); if(!Array.isArray(j)) j = [j];
+        j.forEach((d, k) => { out[i + k] = d.hourly; });
+      }));
+      fcData = { lons, lats, h:out, times:out[0].time.map(t => Date.parse(t + 'Z')) };
+      fcAt = Date.now();
+      return fcData;
+    }
+    // bilinear upscale of a grid, then colour each pixel → smooth blobs like a radar picture
+    function gridImage(get, color, cols, rows, k = 10){
+      const W = (cols - 1) * k + 1, H = (rows - 1) * k + 1;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const cx = cv.getContext('2d'), img = cx.createImageData(W, H), px = img.data;
+      for(let y = 0; y < H; y++){
+        const gy = y / k, r0 = Math.min(rows - 2, Math.floor(gy)), fy = gy - r0;
+        for(let x = 0; x < W; x++){
+          const gx = x / k, c0 = Math.min(cols - 2, Math.floor(gx)), fx = gx - c0;
+          const v = (get(r0, c0) * (1 - fx) + get(r0, c0 + 1) * fx) * (1 - fy) + (get(r0 + 1, c0) * (1 - fx) + get(r0 + 1, c0 + 1) * fx) * fy;
+          const c = color(v); if(!c) continue;
+          const o = (y * W + x) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = Math.round(c[3] * 255);
+        }
+      }
+      cx.putImageData(img, 0, 0);
+      return cv.toDataURL();
+    }
+    async function buildForecast(){
+      const d = await fetchFc(), cols = d.lons.length, rows = d.lats.length;
+      const bounds = [[FC.s, d.lons[0]], [FC.n, d.lons[cols - 1]]];
+      if(!map.getPane('cloudPane')){ map.createPane('cloudPane'); map.getPane('cloudPane').style.zIndex = 330; }
+      fcGroup.clearLayers(); cloudGroup.clearLayers();
+      fcRain = []; fcCloud = []; fcBolts = [];
+      for(let k = 1; k < d.times.length; k++){
+        const P = (r, c) => d.h[r * cols + c].precipitation[k] || 0;
+        const C = (r, c) => d.h[r * cols + c].cloud_cover[k] || 0;
+        fcRain.push(L.imageOverlay(gridImage(P, rainRGBA, cols, rows), bounds, { pane:'radarPane', opacity:0, interactive:false }).addTo(fcGroup));
+        fcCloud.push(L.imageOverlay(gridImage(C, v => v < 35 ? null : [235,240,248, Math.min(.62, (v - 35) / 65 * .62)], cols, rows), bounds, { pane:'cloudPane', opacity:0, interactive:false }).addTo(cloudGroup));
+        const bolts = []; let n = 0;
+        for(let r = 0; r < rows && n < 30; r++) for(let c = 0; c < cols && n < 30; c++){
+          if((d.h[r * cols + c].weather_code[k] || 0) >= 95){ n++; bolts.push(L.marker([d.lats[r], d.lons[c]], { pane:'thunderPane', interactive:false, icon:L.divIcon({ className:'', html:'<div class="fc-bolt">⚡</div>', iconSize:[0,0] }) })); }
+        }
+        fcBolts.push(L.layerGroup(bolts));
+      }
+      return d.times.slice(1).map((t, k) => ({ type:'fc', time:t / 1000, k }));
+    }
     async function loadRadar(){
-      setStatus('جاري تحميل الرادار…');
+      setStatus('جاري تحميل الأمطار والسحب…');
+      if(!fcGroup){ fcGroup = L.layerGroup().addTo(map); cloudGroup = L.layerGroup().addTo(map); }
+      let past = [], fut = [];
       try{
         const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
         const j = await res.json();
         radarHost = j.host;
-        radarFrames = ((j.radar && j.radar.past) || []).map(f => ({ time:f.time, path:f.path, layer:null }));
-        radarLoadedAt = Date.now();
-        radarGroup.clearLayers();
-        if(!radarFrames.length){ setStatus('لا توجد بيانات رادار حاليًا'); return; }
-        $('radarSlider').max = radarFrames.length - 1;
-        showFrame(radarFrames.length - 1);
-        setStatus('');
-        if(showRadar) playRadar();
-      }catch(e){ setStatus('تعذّر تحميل الرادار الآن'); }
+        past = ((j.radar && j.radar.past) || []).slice(-6).map(f => ({ type:'radar', time:f.time, path:f.path, layer:null }));
+      }catch(e){}
+      try{ fut = await buildForecast(); }catch(e){}
+      radarLoadedAt = Date.now();
+      radarGroup.clearLayers();
+      radarFrames = past.concat(fut);
+      if(!radarFrames.length){ setStatus('تعذّر تحميل بيانات الأمطار الآن'); return; }
+      $('radarSlider').max = radarFrames.length - 1;
+      nowIdx = Math.max(0, past.length - 1);
+      showFrame(nowIdx);
+      setStatus(fut.length ? '' : 'التوقعات ما تحمّلت — يظهر الرادار بس');
+      if(showRadar) playRadar();
     }
+    let nowIdx = 0;
     function frameLayer(f){
+      if(f.type === 'fc') return fcRain[f.k];
       if(!f.layer){
         f.layer = L.tileLayer(radarHost + f.path + '/256/{z}/{x}/{y}/2/1_1.png', {
           pane:'radarPane', opacity:0, maxNativeZoom:7, maxZoom:11, tileSize:256
@@ -3207,19 +3285,26 @@
     function showFrame(i){
       if(!radarFrames.length) return;
       radarIdx = (i + radarFrames.length) % radarFrames.length;
+      const cur = radarFrames[radarIdx];
       radarFrames.forEach((f, k) => {
+        const l = frameLayer(f); if(!l) return;
         if(k === radarIdx){
-          const l = frameLayer(f);
-          if(showRadar && !radarGroup.hasLayer(l)) radarGroup.addLayer(l);
-          l.setOpacity(showRadar ? 0.75 : 0);
-        } else if(f.layer){ f.layer.setOpacity(0); }
+          if(f.type === 'radar' && !radarGroup.hasLayer(l)) radarGroup.addLayer(l);
+          l.setOpacity(showRadar ? (f.type === 'fc' ? 1 : 0.75) : 0);
+        } else l.setOpacity(0);
       });
-      // preload the next frame so the animation is smooth
       const nxt = radarFrames[(radarIdx + 1) % radarFrames.length];
-      if(showRadar && !radarGroup.hasLayer(frameLayer(nxt))) radarGroup.addLayer(nxt.layer);
-      const d = new Date(radarFrames[radarIdx].time * 1000);
-      const ago = Math.round((Date.now() - d.getTime()) / 60000);
-      $('radarTime').innerHTML = (ago <= 10 ? 'الآن' : ago < 60 ? 'قبل ' + ago + ' دقيقة' : 'قبل ' + Math.floor(ago / 60) + ' س ' + (ago % 60 ? (ago % 60) + ' د' : '')) + '<small>' + hhmm(d) + '</small>';
+      if(nxt.type === 'radar' && showRadar && !radarGroup.hasLayer(frameLayer(nxt))) radarGroup.addLayer(nxt.layer);
+      // clouds + lightning follow the forecast hour (for past frames show the first forecast hour)
+      const fk = cur.type === 'fc' ? cur.k : 0;
+      fcCloud.forEach((l, k) => l.setOpacity(showClouds && k === fk ? 1 : 0));
+      fcBolts.forEach((g, k) => { const on = showThunder && cur.type === 'fc' && k === fk; if(on && !map.hasLayer(g)) g.addTo(map); if(!on && map.hasLayer(g)) map.removeLayer(g); });
+      const d = new Date(cur.time * 1000);
+      const mins = Math.round((d.getTime() - Date.now()) / 60000);
+      let lbl;
+      if(cur.type === 'fc') lbl = mins < 50 ? 'خلال ساعة' : 'بعد ' + (Math.round(mins / 60) === 1 ? 'ساعة' : Math.round(mins / 60) === 2 ? 'ساعتين' : Math.round(mins / 60) + ' ساعات');
+      else { const ago = -mins; lbl = ago <= 10 ? 'الآن' : ago < 60 ? 'قبل ' + ago + ' دقيقة' : 'قبل ' + Math.floor(ago / 60) + ' س ' + (ago % 60 ? (ago % 60) + ' د' : ''); }
+      $('radarTime').innerHTML = lbl + '<small>' + hhmm(d) + (cur.type === 'fc' ? ' · توقعات' : ' · رادار') + '</small>';
       $('radarSlider').value = radarIdx;
     }
     function playRadar(){
@@ -3228,7 +3313,7 @@
       $('radarPlay').textContent = '❚❚';
       radarTimer = setInterval(() => {
         // pause a little longer on the latest frame
-        if(radarIdx === radarFrames.length - 1 && !playRadar._hold){ playRadar._hold = true; return; }
+        if((radarIdx === radarFrames.length - 1 || radarIdx === nowIdx) && !playRadar._hold){ playRadar._hold = true; return; }
         playRadar._hold = false;
         showFrame(radarIdx + 1);
       }, 650);
@@ -3292,11 +3377,12 @@
     $('chipRadar').addEventListener('click', e => {
       showRadar = !showRadar; e.currentTarget.classList.toggle('on', showRadar);
       $('radarBar').style.opacity = showRadar ? 1 : .4;
-      if(showRadar){ showFrame(radarIdx); playRadar(); } else { stopRadar(); radarFrames.forEach(f => f.layer && f.layer.setOpacity(0)); }
+      if(showRadar){ showFrame(radarIdx); playRadar(); } else { stopRadar(); showFrame(radarIdx); }
     });
+    $('chipClouds').addEventListener('click', e => { showClouds = !showClouds; e.currentTarget.classList.toggle('on', showClouds); showFrame(radarIdx); });
     $('chipThunder').addEventListener('click', e => {
       showThunder = !showThunder; e.currentTarget.classList.toggle('on', showThunder);
-      if(showThunder) loadThunder(); else { thunderGroup && thunderGroup.clearLayers(); setStatus(''); }
+      if(showThunder) loadThunder(); else { thunderGroup && thunderGroup.clearLayers(); setStatus(''); } showFrame(radarIdx);
     });
     $('fabLocate').addEventListener('click', () => $('chipLocate').click());
     $('fabThunder').addEventListener('click', () => { $('chipThunder').click(); $('fabThunder').classList.toggle('off', !showThunder); });
@@ -3319,7 +3405,7 @@
       wind_new:          { name:'الرياح',  bar:'linear-gradient(90deg,rgba(255,255,255,.1),#c4b5fd,#8b5cf6,#5b21b6)', from:'هادئة', to:'قوية' },
       pressure_new:      { name:'الضغط',   bar:'linear-gradient(90deg,#1e40af,#38bdf8,#f8fafc,#fb923c,#b91c1c)', from:'950', to:'1070 hPa' }
     };
-    const owmOn = new Set(load('manakh_owm_layers', []));
+    const owmOn = new Set(load('manakh_owm_layers', []).filter(id => id !== 'clouds_new' && id !== 'precipitation_new'));
     const owmLayers = {};
     let owmWarned = false;
     function owmLayer(id){
