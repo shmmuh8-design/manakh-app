@@ -454,7 +454,12 @@
   .mapx-top{ position:fixed; z-index:6; top:calc(env(safe-area-inset-top,0px) + 10px); left:12px; right:12px; display:flex; gap:8px; align-items:center; }
   .mapx-top .map-chips{ margin:0; flex:1; min-width:0; }
   .mapx-top .map-chip{ background:rgba(12,18,32,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#e6ecf5; border-color:rgba(255,255,255,.14); }
-  .mapx-top .map-chip.on{ color:#06232a; }
+  .mapx-top .map-chip.on{ color:#06232a; background:linear-gradient(150deg,#7af0da,#2bb6c9); border-color:transparent; }
+  .mapx-top .map-chip.on.thunder{ background:linear-gradient(150deg,#ffe27a,#ffb066); }
+  .mapx-top .map-chip.on.owm{ background:linear-gradient(150deg,#b9a6ff,#6f7bff); color:#0b1030; }
+  #page-map .map-fabs{ top:auto; transform:none; bottom:calc(env(safe-area-inset-bottom,0px) + 200px); }
+  #page-map .map-vleg{ top:auto; transform:none; bottom:calc(env(safe-area-inset-bottom,0px) + 200px); }
+  #page-map .map-vleg i{ height:120px; }
   .mapx-menu{ width:44px; height:44px; flex-shrink:0; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(12,18,32,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); display:grid; place-items:center; cursor:pointer; }
   .mapx-menu svg{ width:22px; height:22px; stroke:#fff; stroke-width:2.4; fill:none; stroke-linecap:round; }
   #page-map .map-wrap .radar-bar{ bottom:calc(env(safe-area-inset-bottom,0px) + 104px); }
@@ -3069,7 +3074,7 @@
     // ---------------- page hooks ----------------
     document.addEventListener('tabchange', e => {
       const t = e.detail.tab;
-      stopRadar();
+      if(!$('page-map').classList.contains('active')) stopRadar();
       if(t === 'qibla') openQibla();
     });
     document.addEventListener('pagechange', e => { if(e.detail.page === 'page-map') openMap(); else stopRadar(); });
