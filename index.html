@@ -472,6 +472,80 @@
   #page-map .owm-legend .row, #page-map .owm-legend .nm{ color:#e6ecf5; }
   #page-map .map-legend{ display:none; }
   html.on-map, html.on-map body{ overflow:hidden; overscroll-behavior:none; }
+
+  /* ===== خريطة مناخ بأسلوب تطبيقات الطقس العالمية ===== */
+  #page-map .map-wrap .mx-search{ position:absolute; z-index:620; top:calc(env(safe-area-inset-top,0px) + 8px); left:12px; right:12px; display:flex; gap:8px; }
+  .mx-city{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; height:50px; padding:0 16px; border-radius:18px; border:0; background:rgba(24,28,36,.92); color:#fff; font:inherit; cursor:pointer; }
+  .mx-city b{ font-size:1.25rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mx-city svg{ width:24px; height:24px; flex-shrink:0; fill:none; stroke:#cfd6e2; stroke-width:2.2; stroke-linecap:round; }
+  .mx-city svg.arw{ width:16px; height:16px; fill:#fff; stroke:none; transform:scaleX(-1); }
+  .mx-ico{ width:50px; height:50px; flex-shrink:0; border-radius:18px; border:0; background:rgba(24,28,36,.92); display:grid; place-items:center; cursor:pointer; }
+  .mx-ico svg{ width:24px; height:24px; fill:none; stroke:#fff; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+  .mx-ico.on svg{ fill:#ffd23f; stroke:#ffd23f; }
+  .mx-row2{ position:absolute; z-index:610; top:calc(env(safe-area-inset-top,0px) + 66px); left:12px; right:12px; display:flex; gap:8px; align-items:flex-start; }
+  .mx-layer{ flex:1; min-width:0; position:relative; }
+  .mx-layer-btn{ display:flex; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:16px; border:0; background:rgba(24,28,36,.92); color:#fff; font:inherit; font-weight:800; font-size:.95rem; cursor:pointer; max-width:100%; }
+  .mx-layer-btn b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mx-layer-btn .lg{ font-size:1.2rem; }
+  .mx-layer-btn svg{ width:18px; height:18px; flex-shrink:0; fill:none; stroke:#cfd6e2; stroke-width:2.4; }
+  .mx-layer-menu{ margin-top:8px; display:flex; flex-direction:column; gap:6px; padding:10px; border-radius:18px; background:rgba(24,28,36,.95); width:max-content; max-width:100%; }
+  .mx-layer-menu[hidden]{ display:none; }
+  .mx-layer-menu .map-chip{ margin:0; text-align:start; background:rgba(255,255,255,.06); color:#e6ecf5; border-color:transparent; }
+  .mx-layer-menu .map-chip.on{ background:linear-gradient(150deg,#7af0da,#2bb6c9); color:#06232a; }
+  .mx-layer-menu .map-chip.on.clouds{ background:linear-gradient(150deg,#e9eef7,#b9c6dc); color:#14213a; }
+  .mx-layer-menu .map-chip.on.thunder{ background:linear-gradient(150deg,#ffe27a,#ffb066); color:#2a1a00; }
+  .mx-layer-menu .map-chip.on.owm{ background:linear-gradient(150deg,#b9a6ff,#6f7bff); color:#0b1030; }
+  .mx-timepill{ display:flex; align-items:center; gap:10px; height:56px; padding:0 14px 0 8px; border-radius:18px; background:rgba(24,28,36,.92); flex-shrink:0; }
+  .mx-play{ width:40px; height:40px; border-radius:12px; border:0; background:transparent; color:#fff; font-size:1.25rem; font-weight:900; cursor:pointer; }
+  .mx-ptime{ color:#fff; font-weight:800; font-size:1.05rem; line-height:1.15; text-align:start; min-width:76px; }
+  .mx-ptime small{ display:block; color:#b9c3d4; font-weight:600; font-size:.82rem; }
+  .mx-toast{ position:absolute; z-index:630; top:calc(env(safe-area-inset-top,0px) + 14px); left:50%; transform:translate(-50%,-140%); opacity:0; transition:.35s; padding:12px 20px; border-radius:26px; background:rgba(24,28,36,.96); color:#fff; font-weight:800; font-size:1.05rem; white-space:nowrap; box-shadow:0 10px 24px -8px rgba(0,0,0,.6); }
+  .mx-toast.show{ transform:translate(-50%,0); opacity:1; }
+  .mx-vleg{ position:absolute; z-index:500; left:0; top:calc(env(safe-area-inset-top,0px) + 140px); display:flex; flex-direction:column; gap:3px; }
+  .mx-vleg span{ writing-mode:vertical-rl; transform:rotate(180deg); color:#fff; font-weight:800; font-size:.78rem; padding:12px 4px; border-radius:0 10px 10px 0; text-shadow:0 1px 2px rgba(0,0,0,.6); }
+  .mx-vleg .r{ height:150px; background:linear-gradient(0deg,#3d9a4a,#9ad35a,#f0dc46,#f5a032,#e1462d,#c8288c); }
+  .mx-vleg .m{ height:70px; background:linear-gradient(0deg,#e7a8d6,#b04fa6); }
+  .mx-vleg .s{ height:60px; background:linear-gradient(0deg,#8fd3ff,#3b6fd6); }
+  .mx-fabs{ position:absolute; z-index:500; right:12px; top:calc(env(safe-area-inset-top,0px) + 140px); display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:rgba(24,28,36,.92); }
+  .mx-fabs .map-fab, .mx-locate{ width:50px; height:50px; border:0; background:transparent; color:#fff; display:grid; place-items:center; }
+  .mx-fabs .map-fab svg{ width:26px; height:26px; fill:#fff; }
+  .mx-fabs .map-fab.off svg{ fill:none; stroke:#fff; stroke-width:1.6; opacity:.6; }
+  .mx-locate{ position:absolute; z-index:500; right:12px; bottom:calc(var(--mxSheetH,300px) + env(safe-area-inset-bottom,0px) + 116px); border-radius:16px; background:rgba(24,28,36,.92); }
+  #page-map .map-wrap .map-status{ top:calc(env(safe-area-inset-top,0px) + 130px); bottom:auto; }
+  .mx-sheet{ position:absolute; z-index:600; left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom,0px) + 104px); background:rgba(36,40,48,.97); border-radius:24px; padding:6px 14px 14px; color:#fff; box-shadow:0 -6px 24px -10px rgba(0,0,0,.6); }
+  .mx-handle{ display:block; margin:0 auto 4px; width:60px; height:16px; border:0; background:transparent; position:relative; cursor:pointer; }
+  .mx-handle::after{ content:""; position:absolute; left:12px; right:12px; top:6px; height:5px; border-radius:3px; background:rgba(255,255,255,.35); }
+  #radarSlider{ width:100%; margin:0 0 6px; accent-color:#4f8cff; }
+  .mxs-now{ display:flex; align-items:center; gap:14px; padding:2px 4px 10px; }
+  .mxs-now .ic{ font-size:2.2rem; line-height:1; }
+  .mxs-now .t{ font-size:2.6rem; font-weight:800; line-height:1; direction:ltr; }
+  .mxs-now .d{ font-size:1.3rem; font-weight:600; color:#eef2f8; }
+  .mxs-cards{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:10px; }
+  .mxs-cards::-webkit-scrollbar, .mxs-hours::-webkit-scrollbar{ display:none; }
+  .mxs-card{ flex:0 0 auto; min-width:118px; background:#17191e; border-radius:16px; padding:10px 12px; }
+  .mxs-card .v{ font-size:1.35rem; font-weight:800; display:flex; align-items:center; gap:6px; }
+  .mxs-card .l{ color:#b9c3d4; font-size:.92rem; margin-top:2px; white-space:nowrap; }
+  .mxs-hours{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+  .mxs-h{ flex:0 0 auto; min-width:64px; text-align:center; padding:4px 2px; }
+  .mxs-h .hh{ color:#c9d1de; font-weight:800; font-size:.95rem; }
+  .mxs-h .hi{ font-size:1.5rem; line-height:1.35; }
+  .mxs-h .hp{ color:#6aa8ff; font-weight:800; font-size:.85rem; }
+  .mxs-h .ht{ font-size:1.3rem; font-weight:800; direction:ltr; }
+  .mx-sheet.min .mxs-cards, .mx-sheet.min .mxs-hours{ display:none; }
+  .mx-sheet.min .mxs-now{ padding-bottom:0; }
+  .mx-picker{ position:absolute; inset:0; z-index:700; background:rgba(0,0,0,.45); display:flex; align-items:flex-start; justify-content:center; padding-top:calc(env(safe-area-inset-top,0px) + 70px); }
+  .mx-picker[hidden]{ display:none; }
+  .mx-pk-box{ width:calc(100% - 24px); max-height:60vh; overflow:auto; background:#23272f; border-radius:20px; padding:12px; color:#fff; }
+  .mx-pk-hd{ display:flex; justify-content:space-between; align-items:center; padding:4px 6px 10px; font-size:1.1rem; }
+  .mx-pk-hd button{ background:none; border:0; color:#fff; font-size:1.3rem; }
+  .mx-pk-list button{ display:flex; width:100%; justify-content:space-between; padding:12px 10px; border:0; border-bottom:1px solid rgba(255,255,255,.08); background:none; color:#fff; font:inherit; font-size:1.05rem; text-align:start; cursor:pointer; }
+  .mx-pk-list button .st{ color:#ffd23f; }
+  .fc-rain{ position:absolute; width:46px; height:46px; transform:translate(-50%,-50%); pointer-events:none; overflow:hidden;
+    background-image:linear-gradient(180deg,transparent 0 40%,rgba(255,255,255,.85) 40% 100%),linear-gradient(180deg,transparent 0 40%,rgba(255,255,255,.7) 40% 100%),linear-gradient(180deg,transparent 0 40%,rgba(255,255,255,.75) 40% 100%);
+    background-size:2px 14px,2px 11px,2px 16px; background-repeat:no-repeat; background-position:10px 0,26px 8px,38px 2px; animation:rainFall .9s linear infinite; }
+  @keyframes rainFall{ from{ background-position:10px -16px,26px -10px,38px -20px; } to{ background-position:10px 46px,26px 52px,38px 46px; } }
+  .ar-lbl.city{ font-size:20px !important; } .ar-lbl.country{ font-size:28px !important; }
+  .star-pin.fav{ filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
   .shade-tiles{ filter:grayscale(1) contrast(1.15); }
   .ar-lbl{ background:none; border:0; white-space:nowrap; font-family:"Tajawal","Cairo",sans-serif; font-weight:800; color:#fff; text-shadow:0 0 3px rgba(0,0,0,.9),0 1px 2px #000; pointer-events:none; }
   .ar-pt{ position:absolute; left:0; top:0; }
@@ -1272,37 +1346,43 @@
 
   <!-- ============ PRAYER PAGE ============ -->
   <section class="page" id="page-map">
-
-    <div class="mapx-top"><button class="mapx-menu" type="button" onclick="showPage('page-settings')" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><div class="map-chips">
-      <button class="map-chip on" id="chipRadar" type="button">🌧️ الأمطار</button>
-      <button class="map-chip on thunder" id="chipThunder" type="button">⚡ الرعد والبرق</button>
-      <button class="map-chip on clouds" id="chipClouds" type="button">☁️ السحب</button>
-      
-      <button class="map-chip" type="button" data-owm="temp_new">🌡️ الحرارة</button>
-      <button class="map-chip" type="button" data-owm="wind_new">💨 الرياح</button>
-      <button class="map-chip" type="button" data-owm="pressure_new">🔽 الضغط</button>
-      <button class="map-chip" id="chipLocate" type="button">📍 موقعي</button>
-    </div></div>
     <div class="map-wrap" dir="ltr">
       <div id="wxMap"></div>
-      <div class="map-status" id="mapStatus" dir="rtl">جاري تحميل الخريطة…</div>
-      <div class="map-vleg" aria-hidden="true"><span>غزير</span><i></i><span>خفيف</span></div>
-      <div class="map-fabs"><button type="button" class="map-fab" id="fabThunder" aria-label="الرعد والبرق">⚡</button><button type="button" class="map-fab" id="fabLocate" aria-label="موقعي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3L14 21z"/></svg></button></div>
-      <div class="radar-bar" id="radarBar" dir="rtl">
-        <button class="radar-play" id="radarPlay" type="button" aria-label="تشغيل الرادار">▶</button>
-        <div class="rb-mid"><div class="radar-time" id="radarTime">--:--</div><input type="range" id="radarSlider" min="0" max="0" value="0" aria-label="وقت الرادار" dir="ltr" /></div>
+      <div class="mx-search" dir="rtl">
+        <button class="mx-city" id="mxCityBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b id="mxCityName">مسقط</b><svg class="arw" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L14 21z"/></svg></button>
+        <button class="mx-ico" id="mxFav" type="button" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button>
+        <button class="mx-ico" type="button" onclick="showPage('page-settings')" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
       </div>
+      <div class="mx-row2" dir="rtl">
+        <div class="mx-layer">
+          <button class="mx-layer-btn" id="mxLayerBtn" type="button"><span class="lg">🌧️</span><b>توقعات الأمطار</b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mx-layer-menu" id="mxLayerMenu" hidden>
+            <button class="map-chip on" id="chipRadar" type="button">🌧️ الأمطار</button>
+            <button class="map-chip on clouds" id="chipClouds" type="button">☁️ السحب</button>
+            <button class="map-chip on thunder" id="chipThunder" type="button">⚡ الرعد والبرق</button>
+            <button class="map-chip" type="button" data-owm="temp_new">🌡️ الحرارة</button>
+            <button class="map-chip" type="button" data-owm="wind_new">💨 الرياح</button>
+            <button class="map-chip" type="button" data-owm="pressure_new">🔽 الضغط</button>
+            <button class="map-chip" id="chipLocate" type="button">📍 موقعي</button>
+          </div>
+        </div>
+        <div class="mx-timepill" id="radarBar"><button class="mx-play" id="radarPlay" type="button" aria-label="تشغيل">▶</button><div class="mx-ptime" id="radarTime">--:--</div></div>
+      </div>
+      <div class="mx-toast" id="mxToast" dir="rtl"></div>
+      <div class="map-status" id="mapStatus" dir="rtl">جاري تحميل الخريطة…</div>
+      <div class="mx-vleg" aria-hidden="true"><span class="r">المطر</span><span class="m">مختلط</span><span class="s">برَد</span></div>
+      <div class="mx-fabs"><button type="button" class="map-fab" id="fabThunder" aria-label="الرعد والبرق"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></button></div>
+      <button type="button" class="map-fab mx-locate" id="fabLocate" aria-label="موقعي"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3L14 21z"/></svg></button>
+      <div class="mx-sheet" id="mxSheet" dir="rtl">
+        <button class="mx-handle" id="mxHandle" type="button" aria-label="تكبير وتصغير"></button>
+        <input type="range" id="radarSlider" min="0" max="0" value="0" aria-label="الوقت" dir="ltr" />
+        <div class="mxs-now" id="mxNow"><span class="ic">⛅</span><b class="t">--°</b><span class="d">…</span></div>
+        <div class="mxs-cards" id="mxCards"></div>
+        <div class="mxs-hours" id="mxHours"></div>
+      </div>
+      <div class="mx-picker" id="mxPicker" hidden dir="rtl"><div class="mx-pk-box"><div class="mx-pk-hd"><b>اختر المدينة</b><button type="button" id="mxPkClose">✕</button></div><div class="mx-pk-list" id="mxPkList"></div></div></div>
     </div>
     <div class="owm-legend" id="owmLegend"></div>
-    <div class="map-legend">
-      <span><span class="rbar"></span>شدة المطر</span>
-      <span><i style="background:#ff4d6d"></i>عواصف رعدية متوقعة</span>
-      <span><i style="background:#ffb066"></i>احتمال رعد</span>
-      <span><i style="background:#ffe27a"></i>جو غير مستقر</span>
-    </div>
-
-
-    
   </section>
 
   <section class="page tabbed" id="page-prayer">
@@ -3186,7 +3266,7 @@
     const FC = { s:11, n:31, w:42, e:67, dx:0.8, rows:28 };
     const mercY = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
     const invY = y => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
-    let fcData = null, fcAt = 0, fcRain = [], fcCloud = [], fcBolts = [], fcGroup = null, cloudGroup = null, showClouds = true;
+    let fcData = null, fcAt = 0, fcRain = [], fcCloud = [], fcBolts = [], fcStreaks = [], fcGroup = null, cloudGroup = null, showClouds = true;
     const RAIN_STEPS = [[0.1,[120,210,110,.55]],[0.4,[70,180,80,.7]],[1,[40,140,60,.78]],[2.5,[30,105,50,.82]],[4,[240,220,70,.85]],[7,[245,160,50,.88]],[12,[225,70,45,.9]],[25,[200,40,140,.92]]];
     function rainRGBA(v){ let c = null; for(const [t, col] of RAIN_STEPS){ if(v >= t) c = col; } return c; }
     function gridPts(){
@@ -3237,7 +3317,7 @@
       const bounds = [[FC.s, d.lons[0]], [FC.n, d.lons[cols - 1]]];
       if(!map.getPane('cloudPane')){ map.createPane('cloudPane'); map.getPane('cloudPane').style.zIndex = 330; }
       fcGroup.clearLayers(); cloudGroup.clearLayers();
-      fcRain = []; fcCloud = []; fcBolts = [];
+      fcRain = []; fcCloud = []; fcBolts = []; fcStreaks = [];
       for(let k = 1; k < d.times.length; k++){
         const P = (r, c) => d.h[r * cols + c].precipitation[k] || 0;
         const C = (r, c) => d.h[r * cols + c].cloud_cover[k] || 0;
@@ -3248,6 +3328,11 @@
           if((d.h[r * cols + c].weather_code[k] || 0) >= 95){ n++; bolts.push(L.marker([d.lats[r], d.lons[c]], { pane:'thunderPane', interactive:false, icon:L.divIcon({ className:'', html:'<div class="fc-bolt">⚡</div>', iconSize:[0,0] }) })); }
         }
         fcBolts.push(L.layerGroup(bolts));
+        const st = []; let m = 0;
+        for(let r = 0; r < rows && m < 45; r += 2) for(let c = (r / 2) % 2; c < cols && m < 45; c += 2){
+          if((d.h[r * cols + c].precipitation[k] || 0) >= 0.6){ m++; st.push(L.marker([d.lats[r], d.lons[c]], { pane:'thunderPane', interactive:false, icon:L.divIcon({ className:'', html:'<div class="fc-rain"></div>', iconSize:[0,0] }) })); }
+        }
+        fcStreaks.push(L.layerGroup(st));
       }
       return d.times.slice(1).map((t, k) => ({ type:'fc', time:t / 1000, k }));
     }
@@ -3298,13 +3383,14 @@
       // clouds + lightning follow the forecast hour (for past frames show the first forecast hour)
       const fk = cur.type === 'fc' ? cur.k : 0;
       fcCloud.forEach((l, k) => l.setOpacity(showClouds && k === fk ? 1 : 0));
+      fcStreaks.forEach((g, k) => { const on = showRadar && cur.type === 'fc' && k === fk; if(on && !map.hasLayer(g)) g.addTo(map); if(!on && map.hasLayer(g)) map.removeLayer(g); });
       fcBolts.forEach((g, k) => { const on = showThunder && cur.type === 'fc' && k === fk; if(on && !map.hasLayer(g)) g.addTo(map); if(!on && map.hasLayer(g)) map.removeLayer(g); });
       const d = new Date(cur.time * 1000);
       const mins = Math.round((d.getTime() - Date.now()) / 60000);
       let lbl;
       if(cur.type === 'fc') lbl = mins < 50 ? 'خلال ساعة' : 'بعد ' + (Math.round(mins / 60) === 1 ? 'ساعة' : Math.round(mins / 60) === 2 ? 'ساعتين' : Math.round(mins / 60) + ' ساعات');
       else { const ago = -mins; lbl = ago <= 10 ? 'الآن' : ago < 60 ? 'قبل ' + ago + ' دقيقة' : 'قبل ' + Math.floor(ago / 60) + ' س ' + (ago % 60 ? (ago % 60) + ' د' : ''); }
-      $('radarTime').innerHTML = lbl + '<small>' + hhmm(d) + (cur.type === 'fc' ? ' · توقعات' : ' · رادار') + '</small>';
+      $('radarTime').innerHTML = mxClock(d) + '<small>' + (lbl === 'الآن' ? 'اليوم' : lbl) + '</small>';
       $('radarSlider').value = radarIdx;
     }
     function playRadar(){
@@ -3452,6 +3538,94 @@
       applyOwm();
     }));
     applyOwm();
+
+    // ===== خريطة بأسلوب التطبيقات العالمية: شريط البحث، المفضلة، اللوحة السفلية =====
+    function mxClock(d){ let h = d.getHours(), m = pad(d.getMinutes()); const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12; return h + ':' + m + ' ' + ap; }
+    const STAR = c => '<svg class="star-pin fav" viewBox="0 0 34 42" width="30" height="37"><path d="M17 41C17 41 2 25 2 15A15 15 0 0 1 32 15C32 25 17 41 17 41Z" fill="' + c + '" stroke="#fff" stroke-width="1.5"/><path d="M17 7.5l2.4 5 5.4.6-4 3.7 1.1 5.3L17 19.4l-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#fff"/></svg>';
+    let favs = load('manakh_map_favs', []), favGroup = null, mxToastT = 0;
+    const allCities = () => (typeof citiesData !== 'undefined' ? citiesData : []).filter(c => typeof c.lat === 'number');
+    function mxToast(t){ const el = $('mxToast'); el.textContent = t; el.classList.add('show'); clearTimeout(mxToastT); mxToastT = setTimeout(() => el.classList.remove('show'), 2200); }
+    function paintFavs(){
+      if(!map) return;
+      if(!favGroup) favGroup = L.layerGroup().addTo(map);
+      favGroup.clearLayers();
+      const cur = cityPos();
+      favs.forEach(n => { const c = allCities().find(x => x.name === n); if(!c || c.name === cur.label) return;
+        L.marker([c.lat, c.lon], { zIndexOffset:900, icon:L.divIcon({ className:'', iconSize:[30,37], iconAnchor:[15,35], html:STAR('#b57edc') }) })
+          .on('click', () => pickCity(c)).addTo(favGroup); });
+      $('mxFav').classList.toggle('on', favs.includes(cur.label));
+      $('mxCityName').textContent = cur.label;
+    }
+    function pickCity(c){
+      try{ if(typeof selectCity === 'function') selectCity(c); }catch(e){}
+      $('mxPicker').hidden = true;
+      if(map){ map.setView([c.lat, c.lon], Math.max(map.getZoom(), 7), { animate:false }); map.panBy([0, Math.round(($('mxSheet').offsetHeight - 60) / 2)], { animate:false }); if(map._mxPin) map._mxPin.setLatLng([c.lat, c.lon]); }
+      paintFavs(); loadSheet();
+    }
+    $('mxCityBtn').addEventListener('click', () => {
+      const list = allCities(), cur = cityPos().label;
+      const order = list.filter(c => favs.includes(c.name)).concat(list.filter(c => !favs.includes(c.name)));
+      $('mxPkList').innerHTML = order.map((c, i) => `<button type="button" data-i="${list.indexOf(c)}"><span>${c.name}${c.name === cur ? ' ✓' : ''}</span><span class="st">${favs.includes(c.name) ? '★' : ''}</span></button>`).join('');
+      $('mxPicker').hidden = false;
+    });
+    $('mxPkList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(b) pickCity(allCities()[+b.dataset.i]); });
+    $('mxPkClose').addEventListener('click', () => { $('mxPicker').hidden = true; });
+    $('mxPicker').addEventListener('click', e => { if(e.target.id === 'mxPicker') $('mxPicker').hidden = true; });
+    $('mxFav').addEventListener('click', () => {
+      const n = cityPos().label;
+      favs = favs.includes(n) ? favs.filter(x => x !== n) : favs.concat(n);
+      store('manakh_map_favs', favs); paintFavs();
+      mxToast(favs.includes(n) ? '⭐ أُضيفت ' + n + ' للمفضلة' : 'شِلنا ' + n + ' من المفضلة');
+    });
+    $('mxLayerBtn').addEventListener('click', () => { $('mxLayerMenu').hidden = !$('mxLayerMenu').hidden; });
+    $('mxHandle').addEventListener('click', () => { $('mxSheet').classList.toggle('min'); mxSheetH(); });
+    $('chipThunder').addEventListener('click', () => mxToast(showThunder ? '⚡ متتبّع البرق شغّال' : 'متتبّع البرق مطفّي'));
+    function mxSheetH(){ const h = $('mxSheet').offsetHeight; document.documentElement.style.setProperty('--mxSheetH', h + 'px'); }
+    // weather card at the bottom (like the Today panel)
+    const WXI = (c, day) => c === 0 ? (day ? '☀️' : '🌙') : c <= 2 ? (day ? '🌤️' : '☁️') : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌧️' : c <= 86 ? '🌨️' : '⛈️';
+    const WXD = (c, day) => typeof MX_DESC === 'function' ? MX_DESC(c, day) : '';
+    const DIRS = ['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+    let sheetAt = 0, sheetFor = '';
+    async function loadSheet(force){
+      const p = cityPos();
+      if(!force && sheetFor === p.label && Date.now() - sheetAt < 15 * 60 * 1000) return;
+      try{
+        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon +
+          '&current=temperature_2m,apparent_temperature,weather_code,is_day,uv_index,wind_speed_10m,wind_direction_10m,relative_humidity_2m' +
+          '&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=sunrise,sunset&forecast_days=2&wind_speed_unit=kmh&timezone=auto');
+        const d = await r.json(); sheetAt = Date.now(); sheetFor = p.label;
+        const c = d.current, day = !!c.is_day;
+        $('mxNow').innerHTML = `<span class="ic">${WXI(c.weather_code, day)}</span><b class="t">${Math.round(c.temperature_2m)}°</b><span class="d">${WXD(c.weather_code, day)}</span>`;
+        const H = d.hourly, i0 = Math.max(0, H.time.findIndex(t => t >= c.time.slice(0, 13)));
+        let rainIn = -1; for(let k = i0; k < i0 + 12 && k < H.time.length; k++){ if((H.precipitation_probability[k] || 0) >= 40){ rainIn = k - i0; break; } }
+        const rainTxt = rainIn < 0 ? ['12 س', 'ما فيه أمطار'] : rainIn === 0 ? ['الحين', 'أمطار متوقعة'] : ['بعد ' + rainIn + ' س', 'أمطار متوقعة'];
+        $('mxCards').innerHTML = [
+          ['☀️ ' + Math.round(c.uv_index || 0), 'مؤشر الأشعة'],
+          ['💧 ' + rainTxt[0], rainTxt[1]],
+          ['👕 ' + Math.round(c.apparent_temperature) + '°', 'تحس كأنها'],
+          ['💨 ' + Math.round(c.wind_speed_10m), 'رياح كم/س · ' + DIRS[Math.round(((c.wind_direction_10m || 0) % 360) / 45) % 8]],
+          ['💦 ' + Math.round(c.relative_humidity_2m) + '%', 'الرطوبة']
+        ].map(([v, l]) => `<div class="mxs-card"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+        const sun = []; (d.daily.sunrise || []).forEach(t => sun.push([t, '🌅', 'الشروق'])); (d.daily.sunset || []).forEach(t => sun.push([t, '🌇', 'الغروب']));
+        const items = [];
+        for(let k = i0; k < i0 + 24 && k < H.time.length; k++){
+          const t = H.time[k], dt = new Date(t);
+          items.push(`<div class="mxs-h"><div class="hh">${k === i0 ? 'الحين' : mxClock(dt).replace(':00', '')}</div><div class="hi">${WXI(H.weather_code[k], !!H.is_day[k])}</div><div class="hp">${H.precipitation_probability[k] || 0}%</div><div class="ht">${Math.round(H.temperature_2m[k])}°</div></div>`);
+          sun.forEach(([st, ic, nm]) => { if(st > t && st < (H.time[k + 1] || '')) items.push(`<div class="mxs-h"><div class="hh">${mxClock(new Date(st))}</div><div class="hi">${ic}</div><div class="hp">&nbsp;</div><div class="ht" style="font-size:1.05rem">${nm}</div></div>`); });
+        }
+        $('mxHours').innerHTML = items.join('');
+      }catch(e){ $('mxNow').innerHTML = '<span class="d">تعذّر تحميل الطقس الحين</span>'; }
+      mxSheetH();
+    }
+    function mxInit(){
+      if(!map){ setTimeout(mxInit, 300); return; }
+      if(!map._mxx){
+        map._mxx = 1;
+        L.polyline([[23.44, 15], [23.44, 90]], { interactive:false, color:'#ffffff', weight:1.2, opacity:.5, dashArray:'6 8' }).addTo(map);
+      }
+      paintFavs(); loadSheet().then(() => { if(!map._mxCentered){ map._mxCentered = 1; const p = cityPos(); map.setView([p.lat, p.lon], map.getZoom(), { animate:false }); map.panBy([0, Math.round(($('mxSheet').offsetHeight - 60) / 2)], { animate:false }); } }); mxSheetH();
+    }
+    document.addEventListener('pagechange', e => { if(e.detail.page === 'page-map') mxInit(); });
     setInterval(() => { if(map && $('page-map').classList.contains('active')){ loadRadar(); loadThunder(); } }, 10*60*1000);
 
     // ================= ALERTS (thunder + rain) =================
