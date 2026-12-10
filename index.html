@@ -1057,6 +1057,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" defer></script>
 </head>
 <body>
+<script>var MX_AND=!!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==="android"),MXDEV=MX_AND?"الجوال":"الآيفون";if(MX_AND)document.documentElement.classList.add("is-android");</script>
 <script>try{var _h=new Date().getHours(),_t=localStorage.getItem("manakh_theme");document.documentElement.dataset.tod=_t==="day"?"day":_t==="night"?"night":((_h>=6&&_h<18)?"day":"night");}catch(e){}</script>
 <div class="share-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
   <div class="in">
@@ -1557,7 +1558,7 @@
       <div class="tone-row"><span class="tone-ic">🌧️</span><div class="tone-meta"><div class="tone-name">المطر</div><div class="tone-sub">أولوية عالية</div></div><select class="tone-sel" data-kind="rain"></select><button class="tone-play" type="button" data-kind="rain" aria-label="جرّب">▶</button></div>
       <div class="tone-row"><span class="tone-ic">🔔</span><div class="tone-meta"><div class="tone-name">باقي التنبيهات</div><div class="tone-sub">الحرارة والرطوبة والأبراج</div></div><select class="tone-sel" data-kind="general"></select><button class="tone-play" type="button" data-kind="general" aria-label="جرّب">▶</button></div>
       <div class="tone-vol"><span>🔈</span><input type="range" id="toneVol" min="10" max="100" step="5" aria-label="مستوى الصوت" /><span>🔊</span><b id="toneVolTxt" dir="ltr">90%</b></div>
-      <div class="alert-note" id="toneNote">الصوت يشتغل والتطبيق مفتوح. على الآيفون ارفع صوت الجهاز، وتنبيه الرعد يوصل بأعلى أولوية.</div>
+      <div class="alert-note" id="toneNote">الصوت يشتغل والتطبيق مفتوح. ارفع صوت الجهاز، وتنبيه الرعد يوصل بأعلى أولوية.</div>
     </div>
     <div class="card" id="aboutCard">
       <div class="settings-row" id="rowAbout"><div class="icon3d sm slate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></div><span class="name">عن التطبيق</span><svg class="arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
@@ -3887,7 +3888,7 @@
       const lines = [];
       lines.push(notifOn ? '✅ الإشعارات مفعّلة داخل التطبيق' : '<span class="warn">⛔ الإشعارات موقوفة من الإعدادات</span>');
       if(window.manakhNative){
-        lines.push(window.manakhNative.perm === 'granted' ? '✅ مسموح لمناخ يرسل إشعارات للآيفون'
+        lines.push(window.manakhNative.perm === 'granted' ? '✅ مسموح لمناخ يرسل إشعارات ' + (MX_AND ? 'للجوال' : 'للآيفون')
           : '<span class="warn">⚠️ الإشعارات غير مسموحة — افتح الإعدادات ← مناخ ← الإشعارات وفعّل «السماح بالإشعارات»</span>');
         st.innerHTML = lines.join('<br>'); return;
       }
@@ -5389,7 +5390,7 @@
         if(i >= 0) a.splice(i, 1); else a.push(id);
         remSave(a); paintAgri();
         const c = CROPS.find(x => x.id === id);
-        if(i < 0){ const ok = await askNotif(); showToast(ok || !NATIVE ? '🔔 بنذكّرك بموسم ' + c.n : 'فعّل الإشعارات لمناخ من إعدادات الآيفون'); }
+        if(i < 0){ const ok = await askNotif(); showToast(ok || !NATIVE ? '🔔 بنذكّرك بموسم ' + c.n : 'فعّل الإشعارات لمناخ من إعدادات ' + MXDEV + ''); }
         else showToast('تم إيقاف تذكير ' + c.n);
         scheduleAgri();
       });
@@ -5569,7 +5570,7 @@
             <div class="agri-row"><span class="agri-e">💨</span><span class="agri-n"><b>أصحاب الربو والحساسية</b><small>البخاخ قريب، وكمام N95 برا البيت، وقلّل الرياضة في الخارج.</small></span></div>
             <div class="agri-row"><span class="agri-e">🚗</span><span class="agri-n"><b>السواقة</b><small>خفّف السرعة، وشغّل الأنوار الأمامية، وخلّ مسافة أمان أكبر.</small></span></div></div>`;
         $('dustTg').onclick = async () => { const on = !dustOn(); try{ localStorage.setItem('manakh_dust_alert', on ? '1' : '0'); }catch(e){}
-          if(on){ const ok = await askNotif(); showToast(ok || !NATIVE ? '🔔 بننبهك قبل الغبار الكثيف' : 'فعّل الإشعارات لمناخ من إعدادات الآيفون'); } else showToast('تم إيقاف تنبيه الغبار');
+          if(on){ const ok = await askNotif(); showToast(ok || !NATIVE ? '🔔 بننبهك قبل الغبار الكثيف' : 'فعّل الإشعارات لمناخ من إعدادات ' + MXDEV + ''); } else showToast('تم إيقاف تنبيه الغبار');
           paintDust(); scheduleDust(aq); };
         scheduleDust(aq);
       }catch(e){ el.innerHTML = failed; }
@@ -5658,14 +5659,14 @@
       if(RV && days.length >= 4 && Date.now() - last > 120 * 864e5) setTimeout(() => { localStorage.setItem('manakh-rv', String(Date.now())); RV.requestReview().catch(() => {}); }, 6000);
     }catch(e){}
     { const c = document.createElement('div'); c.className = 'sbar-cover'; document.body.appendChild(c); }
-    { const t = document.getElementById('toneNote'); if(t) t.textContent = 'النغمات تشتغل وأنت فاتح التطبيق — ارفع صوت الجوال. والإشعارات اللي توصلك والتطبيق مقفل تاخذ نغمة الآيفون.'; }
+    { const t = document.getElementById('toneNote'); if(t) t.textContent = 'النغمات تشتغل وأنت فاتح التطبيق — ارفع صوت الجوال. والإشعارات اللي توصلك والتطبيق مقفل تاخذ نغمة ' + MXDEV + '.'; }
     if(HP) document.addEventListener('click', e => { if(e.target.closest('.tab, .bottomnav a, .bottomnav button, .toggle')) HP.impact({ style:'LIGHT' }).catch(() => {}); }, true);
     if(!LN) return;
-    const PN = Cap.Plugins && Cap.Plugins.PushNotifications;
+    const PN = MX_AND ? null : (Cap.Plugins && Cap.Plugins.PushNotifications);
     const PUSH_URL = 'https://sjnpljsnmbdhykfudebk.supabase.co/functions/v1/manakh--push';
     const ls = { get:k => { try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } }, set:(k, v) => { try{ localStorage.setItem(k, v); }catch(e){} } };
     let pushToken = ls.get('manakh-push-token');
-    let pushReady = !!pushToken && ls.get('manakh-push-ok') === '1', pushErr = PN ? '' : 'إضافة الإشعارات غير موجودة في النسخة';
+    let pushReady = !!pushToken && ls.get('manakh-push-ok') === '1', pushErr = (PN || MX_AND) ? '' : 'إضافة الإشعارات غير موجودة في النسخة';
     const prevFire = fireLocalAlert;
     fireLocalAlert = function(title, message, kind){
       prevFire(title, message, kind);
@@ -5701,7 +5702,7 @@
         let perm = await LN.checkPermissions();
         if(perm.display !== 'granted') perm = await LN.requestPermissions();
         window.manakhNative.perm = perm.display;
-        if(perm.display !== 'granted'){ showToast('الإشعارات غير مسموحة — فعّلها من إعدادات الآيفون ← مناخ'); return; }
+        if(perm.display !== 'granted'){ showToast('الإشعارات غير مسموحة — فعّلها من إعدادات ' + MXDEV + ' ← مناخ'); return; }
         if(pushToken){
           showToast('جاري إرسال إشعار تجريبي من الخادم…');
           const r = await syncPush(lastEvents, { test:true });
@@ -5796,12 +5797,13 @@
     }
     function paintNote(){
       const n = document.getElementById('alertNote'); if(!n) return;
+      if(MX_AND){ n.textContent = 'التنبيهات المفعّلة هنا توصلك على الجوال حتى والتطبيق مقفل: أوقات الصلاة والاقترانات وأطوار القمر والأنواء والشهب ومرور المحطة. أما الرعد والمطر والرياح والمد فتنبّهك وأنت فاتح التطبيق.'; return; }
       let st = document.getElementById('pushState');
       if(!st){ st = document.createElement('div'); st.id = 'pushState'; st.style.cssText = 'font-size:.86rem;opacity:.6;margin-top:6px;direction:rtl'; n.after(st); }
       st.textContent = 'حالة الخادم: ' + (pushReady ? 'متصل ✅' : pushToken ? 'جاري الربط…' : 'بانتظار رمز أبل') + (pushErr ? ' — ' + pushErr : '');
       n.textContent = pushReady
-        ? 'كل التنبيهات المفعّلة هنا توصلك على الآيفون حتى والتطبيق مقفل: الرعد والمطر والرياح والرطوبة والمد والجزر، وأطوار القمر والأنواء والاقترانات والشهب ومرور المحطة، وأوقات الصلاة.'
-        : 'التنبيهات المفعّلة هنا توصلك على الآيفون حتى والتطبيق مقفل: أوقات الصلاة والاقترانات وأطوار القمر والأنواء والشهب ومرور المحطة. أما الرعد والمطر والرياح والمد فتنبّهك وأنت فاتح التطبيق.';
+        ? 'كل التنبيهات المفعّلة هنا توصلك على ' + MXDEV + ' حتى والتطبيق مقفل: الرعد والمطر والرياح والرطوبة والمد والجزر، وأطوار القمر والأنواء والاقترانات والشهب ومرور المحطة، وأوقات الصلاة.'
+        : 'التنبيهات المفعّلة هنا توصلك على ' + MXDEV + ' حتى والتطبيق مقفل: أوقات الصلاة والاقترانات وأطوار القمر والأنواء والشهب ومرور المحطة. أما الرعد والمطر والرياح والمد فتنبّهك وأنت فاتح التطبيق.';
     }
     setTimeout(paintNote, 0);
     if(PN){
