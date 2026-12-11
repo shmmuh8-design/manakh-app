@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<style>
+<style>.is-android #rowPro{display:none!important}
   @font-face{ font-family:"Tajawal"; src:url(art/tajawal-400.woff) format("woff"); font-weight:400; font-style:normal; font-display:swap; }
   @font-face{ font-family:"Tajawal"; src:url(art/tajawal-500.woff) format("woff"); font-weight:500; font-style:normal; font-display:swap; }
   @font-face{ font-family:"Tajawal"; src:url(art/tajawal-700.woff) format("woff"); font-weight:700; font-style:normal; font-display:swap; }
@@ -5316,6 +5316,11 @@
       const rs = $('mxwRestore'); if(rs) rs.onclick = restore;
     }
     window.manakhOpenPro = openWall;
+    // أندرويد: ما فيه اشتراك برو — كل الميزات مفتوحة بدون أي ذكر لبرو
+    if(typeof MX_AND !== 'undefined' && MX_AND){
+      const hidePro = () => { const r = $('rowPro'); if(r) r.style.display = 'none'; document.querySelectorAll('.tab').forEach(t => { if(t.textContent.includes('👑')) t.textContent = t.textContent.replace(/\s*👑/g, ''); }); };
+      hidePro(); document.addEventListener('DOMContentLoaded', hidePro); setTimeout(hidePro, 1500);
+    }
 
     // ---------- تقويم الزراعة (إرشادات عامة لسلطنة عُمان) ----------
     // w: نوافذ الزراعة [شهر البداية، يوم، شهر النهاية، يوم]
@@ -5637,7 +5642,7 @@
     function paint14Pane(){ const el = $('mx14'); if(!el) return; if(!P.on){ el.innerHTML = lockHTML('📅', 'توقعات 14 يوم', 'الحرارة والمطر والرياح لأسبوعين قدّام لولايتك — خطط لرحلتك ومزرعتك.'); return; } f14.key = ''; load14(); }
     function paintRow(){ const r = $('rowPro'); if(r) r.querySelector('.name').innerHTML = FREE ? 'مناخ برو <small style="color:#7be8ab">🎁 مجاني الحين</small>' : P.on ? 'مناخ برو <small style="color:#7be8ab">مفعّل ✓</small>' : 'مناخ برو <small>تقويم الزراعة · توقعات 14 يوم</small>'; }
     function paintAll(){ paintAgri(); paintBirds(); paint14Pane(); paintRow(); paintWall(); ['mxOut','mxDust','mxToday','mxKh'].forEach((id, k) => { const el = $(id); if(el && (!P.on || el.innerHTML)) [paintOuting, paintDust, paintToday, paintKhareef][k](); }); }
-    document.addEventListener('click', e => { if(e.target.closest('[data-mx-pro], #rowPro')) openWall(); });
+    document.addEventListener('click', e => { if(e.target.closest('[data-mx-pro], #rowPro') && !(typeof MX_AND !== 'undefined' && MX_AND)) openWall(); });
     document.addEventListener('tabchange', e => { const d = e.detail || {}; if(d.page === 'page-weather' && d.tab === 'f14' && P.on) load14(); if(lazy[d.tab]) lazy[d.tab](); });
     if(typeof selectCity === 'function'){ const prev = selectCity; selectCity = function(c){ prev(c); f14.key = ''; const sec = $('page-weather'); if(P.on && sec && sec._tabs && sec._tabs.current() === 'f14') load14(); }; }
     paintAll(); if(!FREE) initStore(); if(P.on) setTimeout(scheduleAgri, 3000);
