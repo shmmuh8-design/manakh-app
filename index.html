@@ -5086,6 +5086,7 @@
   // ---------- share any section: a pill on each pane builds a short text, the sheet sends it to WhatsApp/Telegram/X ----------
   (function(){
     const APP_LINK = 'https://apps.apple.com/app/id6823329197';
+    window.MX_LINKS = '📲 آيفون: https://apps.apple.com/app/id6823329197\n🤖 أندرويد: https://play.google.com/store/apps/details?id=com.techlights.manakh';
     window.manakhSoc = function(k, txt){
       const L = 'https://apps.apple.com/app/id6823329197', E = encodeURIComponent;
       if(k === 'ig'){ (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => showToast('انسخ النص ✅ الصقه في الستوري أو الرسالة بإنستقرام'), () => {}); setTimeout(() => window.open('https://www.instagram.com/', '_blank'), 1200); return true; }
@@ -5122,7 +5123,11 @@
       'page-seasons:moon': () => lines(['🌙 القمر الليلة: ' + T('moonName'), T('moonSub'), '💡 الإضاءة ' + T('moonIllum') + ' · عمره ' + T('moonAge') + ' يوم · ' + T('moonHijri'), clean(document.getElementById('moonPhaseList'), 260)]),
       'page-seasons:anwaa': () => '✦ الطالع والنوء الحالي\n' + clean(document.getElementById('anwaaHero'), 420),
       'page-seasons:conj': () => '🪐 اقترانات القمر القادمة من ' + city() + '\n' + clean(document.getElementById('conjList'), 420),
-      'page-seasons:meteors': () => '☄️ زخات الشهب القادمة\n' + clean(document.getElementById('metNext'), 420),
+      'page-seasons:meteors': () => { const h = document.querySelector('#metNext .met-hero'); if(!h) return '☄️ زخات الشهب القادمة';
+        const q = c => (h.querySelector(c) || {}).textContent || '';
+        const st = [...h.querySelectorAll('.met-stats > div')].map(d => '• ' + d.querySelector('span').textContent.trim() + ': ' + d.querySelector('b').textContent.trim());
+        const ml = [...h.querySelectorAll('.met-line')].map(x => x.textContent.replace(/\s+/g, ' ').trim());
+        return lines(['☄️ ' + q('.met-name').trim() + ' — ' + q('.met-pill').replace('☄️', '').trim(), q('.met-sub').trim(), ...st, ...ml]); },
       'page-seasons:space': () => '🛰️ مرور محطات الفضاء فوق ' + city() + '\n' + clean(document.getElementById('spNow'), 420)
     };
     function keyOf(el){
@@ -5139,7 +5144,7 @@
       const k = keyOf(el), pane = el.closest('.pane') || el.closest('section.page');
       let body = ''; try{ body = B[k] ? B[k]() : ''; }catch(e){}
       if(!body) body = clean(pane, 480);
-      return body + '\n\n— من تطبيق مناخ 🌙 للطقس والفلك والطوالع\n📲 ' + APP_LINK;
+      return body + '\n\n— من تطبيق مناخ 🌙 للطقس والفلك والطوالع\n' + window.MX_LINKS;
     }
     let cur = '';
     function open(el){ cur = build(el); document.getElementById('shareText').textContent = cur; document.getElementById('shareTitle').textContent = '📤 مشاركة: ' + titleOf(el); sheet.classList.add('show'); }
@@ -5218,8 +5223,8 @@
     root.querySelector('.wc-share').addEventListener('click', e => {
       const btn = e.target.closest('button[data-s]'); if(!btn) return;
       const txt = shareText(), u = encodeURIComponent(txt);
-      if(window.manakhSoc && manakhSoc(btn.dataset.s, txt + '\n📲 https://apps.apple.com/app/id6823329197')) return;
-      if(btn.dataset.s === 'more'){ if(navigator.share) navigator.share({ text:txt + '\n📲 https://apps.apple.com/app/id6823329197' }).catch(() => {}); else (navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast('انسخ النص — الصقه وين ما تبغى'))); return; }
+      if(window.manakhSoc && manakhSoc(btn.dataset.s, txt + '\n' + (window.MX_LINKS || '📲 https://apps.apple.com/app/id6823329197'))) return;
+      if(btn.dataset.s === 'more'){ if(navigator.share) navigator.share({ text:txt + '\n' + (window.MX_LINKS || '📲 https://apps.apple.com/app/id6823329197') }).catch(() => {}); else (navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast('انسخ النص — الصقه وين ما تبغى'))); return; }
       const url = { wa:'https://wa.me/?text=' + u, tg:'https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + u, x:'https://twitter.com/intent/tweet?text=' + u }[btn.dataset.s];
       window.open(url, '_blank');
     });
