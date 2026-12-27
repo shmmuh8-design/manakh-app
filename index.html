@@ -1528,6 +1528,7 @@
       <div class="alert-row" data-pref="humidity"><span style="font-size:1.2rem">💧</span><span class="name">الرطوبة العالية<small>إذا وصلت ٨٥٪ أو أكثر (مرة في اليوم)</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="tides"><span style="font-size:1.2rem">🌊</span><span class="name">المد والجزر<small>قبل المد العالي والجزر</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="prayer"><span style="font-size:1.2rem">🕌</span><span class="name">أوقات الصلاة<small>إشعار عند دخول وقت كل صلاة</small></span><div class="toggle"></div></div>
+      <div class="alert-row" data-pref="adhan"><span style="font-size:1.2rem">🔊</span><span class="name">صوت الأذان مع إشعار الصلاة<small>يرفع الأذان لما يدخل الوقت · <a href="#" id="adhanPreview" style="color:var(--cool-1)">▶️ استمع</a></small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="moon"><span style="font-size:1.2rem">🌓</span><span class="name">أطوار القمر<small>المحاق والتربيعان والبدر</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="anwaa"><span style="font-size:1.2rem">✦</span><span class="name">الطوالع والأنواء<small>دخول نجم جديد ونهايته</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="conj"><span style="font-size:1.2rem">🪐</span><span class="name">اقترانات القمر<small>قبلها بيوم وقبل وقت المشاهدة بساعة</small></span><div class="toggle"></div></div>
@@ -5036,12 +5037,21 @@
 
 
   // ---------- per-category alert switches (in-app alerts; GitHub sends the phone push) ----------
-  function manakhAlertPrefs(){ try{ return Object.assign({ thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }, JSON.parse(localStorage.getItem('manakh_alerts') || '{}')); }catch(e){ return { thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }; } }
+  function manakhAlertPrefs(){ try{ return Object.assign({ thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, adhan:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }, JSON.parse(localStorage.getItem('manakh_alerts') || '{}')); }catch(e){ return { thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, adhan:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }; } }
   function manakhAlertOn(k){ return !!manakhAlertPrefs()[k]; }
   function manakhLocalAlert(title, msg){ if(!notifOn) return; fireLocalAlert(title, msg, 'general'); showToast(title); }
   function manakhOnce(key){ try{ const k = 'manakh_once_' + key; if(localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); return true; }catch(e){ return true; } }
   (function(){
     function paint(){ const p = manakhAlertPrefs(); document.querySelectorAll('.alert-row[data-pref]').forEach(r => r.querySelector('.toggle').classList.toggle('on', !!p[r.dataset.pref])); }
+    // ▶️ معاينة صوت الأذان
+    { const a = document.getElementById('adhanPreview'); let au = null;
+      if(a) a.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if(au && !au.paused){ au.pause(); au.currentTime = 0; a.textContent = '▶️ استمع'; return; }
+        au = au || new Audio('art/adhan.mp3');
+        au.onended = () => { a.textContent = '▶️ استمع'; };
+        au.play().then(() => { a.textContent = '⏹ إيقاف'; }).catch(() => {});
+      }); }
     document.querySelectorAll('.alert-row[data-pref]').forEach(r => r.addEventListener('click', () => {
       const p = manakhAlertPrefs(); p[r.dataset.pref] = !p[r.dataset.pref];
       try{ localStorage.setItem('manakh_alerts', JSON.stringify(p)); }catch(e){}
@@ -5795,7 +5805,10 @@
         if(manakhAlertOn('prayer') && window.manakhPrayerUpcoming){
           // الصلاة محلية (دقيقة بالثانية) — لين ١٢ يوم قدّام، عشان توصل حتى لو ما فتحت التطبيق أيام
           window.manakhPrayerUpcoming(13).slice(0, 60).forEach((p, i) => {
-            list.push({ id: BASE + 200 + i, title: '🕌 حان الآن وقت صلاة ' + p.name, body: 'الساعة ' + p.hm + ' حسب توقيت ' + p.place, schedule:{ at: new Date(p.t) } });
+            const n = { id: BASE + 200 + i, title: '🕌 حان الآن وقت صلاة ' + p.name, body: 'الساعة ' + p.hm + ' حسب توقيت ' + p.place, schedule:{ at: new Date(p.t) } };
+            // 🔊 صوت الأذان: آيفون من ملف adhan.caf (أبل تشغّل أول ٣٠ ثانية)، وأندرويد من قناة الأذان (الأذان كامل)
+            if(manakhAlertOn('adhan')){ if(MX_AND) n.channelId = 'manakh-adhan'; else n.sound = 'adhan.caf'; }
+            list.push(n);
           });
         }
         if(!viaServer) events.filter(e => manakhAlertOn(e.k)).forEach(e => list.push({ id: BASE + e.slot, title: e.title, body: e.body, schedule:{ at: new Date(e.at) } }));
@@ -5829,6 +5842,10 @@
         // أبل تنصح بالتسجيل في كل تشغيل (الرمز ممكن يتغيّر)
         LN.checkPermissions().then(p => { if(p.display === 'granted') return PN.register(); }).catch(e => { pushErr = 'register: ' + (e && e.message || e); paintNote(); });
       }catch(e){ pushErr = 'push: ' + (e && e.message || e); }
+    }
+    // قناة الأذان في أندرويد (صوتها من res/raw/adhan.mp3 — ما تتغيّر بعد إنشائها)
+    if(MX_AND && LN && LN.createChannel){
+      LN.createChannel({ id:'manakh-adhan', name:'أذان الصلاة', description:'إشعار دخول وقت الصلاة بصوت الأذان', importance:5, visibility:1, sound:'adhan.mp3', vibration:true, lights:true }).catch(() => {});
     }
     setTimeout(reschedule, 6000);
     document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(reschedule, 1500); });

@@ -38,6 +38,11 @@ workflows:
           grep -n "IPHONEOS_DEPLOYMENT_TARGET" ios/App/Podfile || echo "تنبيه: ما انضاف تعديل Podfile"
           npm run assets
           npx cap sync ios
+          # 🔊 صوت الأذان للإشعارات (لازم يكون داخل حزمة التطبيق)
+          cp assets/adhan.caf ios/App/App/adhan.caf
+          gem list -i xcodeproj >/dev/null 2>&1 || gem install xcodeproj --no-document
+          ruby -e 'require "xcodeproj"; p = Xcodeproj::Project.open("ios/App/App.xcodeproj"); t = p.targets.find { |x| x.name == "App" }; g = p.main_group["App"]; unless g.files.any? { |f| f.path == "adhan.caf" }; f = g.new_reference("adhan.caf"); t.add_resources([f]); p.save; end'
+          grep -c "adhan.caf" ios/App/App.xcodeproj/project.pbxproj
           # Xcode 27 يشترط دورة حياة UIScene وإلا يطيح التطبيق عند الفتح — نضيف SceneDelegate بسيط يحمل نافذة Main.storyboard
           grep -q "class SceneDelegate" ios/App/App/AppDelegate.swift || cat >> ios/App/App/AppDelegate.swift <<'SWIFT'
 
@@ -107,7 +112,7 @@ workflows:
       - name: رقم الإصدار والبناء
         script: |
           cd ios/App
-          sed -i '' 's/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.6;/g' App.xcodeproj/project.pbxproj
+          sed -i '' 's/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.7;/g' App.xcodeproj/project.pbxproj
           agvtool new-version -all $((BUILD_NUMBER + 1))
       - name: بناء ملف IPA
         script: |
@@ -142,6 +147,10 @@ workflows:
           [ -d android ] || npx cap add android
           npm run assets:android
           npx cap sync android
+          # 🔊 صوت الأذان لقناة إشعارات الصلاة
+          mkdir -p android/app/src/main/res/raw
+          cp www/art/adhan.mp3 android/app/src/main/res/raw/adhan.mp3
+          ls -la android/app/src/main/res/raw
       - name: التوقيع ورقم الإصدار والصلاحيات
         script: |
           python3 - <<'PY'
@@ -151,7 +160,7 @@ workflows:
           code = int(os.environ.get('BUILD_NUMBER', '1')) + 1
           s = re.sub(r'versionCode \d+', 'versionCode %d' % code, s)
           s = re.sub(r'applicationId "[^"]*"', 'applicationId "com.techlights.manakh"', s)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "1.6"', s)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "1.7"', s)
           if 'signingConfigs' not in s:
               s = s.replace('    buildTypes {', '''    signingConfigs {
                   release {
