@@ -5690,6 +5690,30 @@
     if(!Cap || !Cap.isNativePlatform || !Cap.isNativePlatform()) return;
     const LN = Cap.Plugins && Cap.Plugins.LocalNotifications, HP = Cap.Plugins && Cap.Plugins.Haptics;
     document.documentElement.classList.add('native-app');
+    // 🕌 الأذان كامل في الآيفون: أبل تشغّل أول ٣٠ ثانية بس مع الإشعار، فلما تضغط الإشعار يفتح التطبيق ويكمل الأذان كامل
+    if(LN && !MX_AND){
+      let au = null, bar = null;
+      const stop = () => { if(au){ au.pause(); au.currentTime = 0; } if(bar) bar.remove(); bar = null; };
+      const show = (playing) => {
+        if(!bar){
+          bar = document.createElement('div');
+          bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:9999;background:#0e1628ee;color:#fff;border:1px solid #2bb6c955;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 10px 30px #0008;backdrop-filter:blur(10px)';
+          document.body.appendChild(bar);
+        }
+        bar.innerHTML = '<span style="font-size:1.4rem">🕌</span><span style="flex:1">' + (playing ? 'الأذان…' : 'حان وقت الصلاة') + '</span>' +
+          (playing ? '' : '<button data-a="play" style="background:#2bb6c9;color:#06202a;border:0;border-radius:12px;padding:8px 12px;font:inherit">▶️ الأذان كامل</button>') +
+          '<button data-a="stop" style="background:#ffffff22;color:#fff;border:0;border-radius:12px;padding:8px 12px;font:inherit">' + (playing ? '⏹ إيقاف' : 'إغلاق') + '</button>';
+        bar.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.a === 'play' ? play() : stop());
+      };
+      const play = () => {
+        au = au || new Audio('art/adhan.mp3');
+        au.onended = stop; au.currentTime = 0;
+        au.play().then(() => show(true)).catch(() => show(false));
+      };
+      const isAdhan = n => n && n.extra && n.extra.adhan && manakhAlertOn('adhan');
+      Promise.resolve(LN.addListener('localNotificationActionPerformed', ev => { if(isAdhan(ev && ev.notification)) play(); })).catch(() => {});
+      Promise.resolve(LN.addListener('localNotificationReceived', n => { if(isAdhan(n)) show(false); })).catch(() => {});
+    }
     // ⭐ التقييم: زر ثابت في التنبيهات + طلب تقييم أبل الرسمي بعد 4 أيام استخدام (أبل تقرر تظهره ولا لا، وبحد أقصى 3 مرات بالسنة)
     { const rr = document.getElementById('rateRow'); if(rr) rr.hidden = false; }
     try{
@@ -5833,8 +5857,8 @@
           // الصلاة محلية (دقيقة بالثانية) — أيام قدّام، عشان توصل حتى لو ما فتحت التطبيق أيام
           window.manakhPrayerUpcoming(MX_AND ? 15 : 13).slice(0, prayerCap).forEach((p, i) => {
             const n = { id: BASE + 200 + i, title: '🕌 حان الآن وقت صلاة ' + p.name, body: 'الساعة ' + p.hm + ' حسب توقيت ' + p.place, schedule:{ at: new Date(p.t), allowWhileIdle: true } };
-            // 🔊 صوت الأذان: آيفون من ملف adhan.caf (أبل تشغّل أول ٣٠ ثانية)، وأندرويد من قناة الأذان (الأذان كامل)
-            if(manakhAlertOn('adhan')){ if(MX_AND) n.channelId = 'manakh-adhan'; else n.sound = 'adhan.caf'; }
+            // 🔊 صوت الأذان: آيفون من ملف adhan.caf (أبل تسمح بـ٣٠ ثانية — والأذان كامل لما يضغط الإشعار)، وأندرويد من قناة الأذان (الأذان كامل)
+            if(manakhAlertOn('adhan')){ n.extra = { adhan: 1 }; if(MX_AND) n.channelId = 'manakh-adhan'; else n.sound = 'adhan.caf'; }
             list.push(n);
           });
         }
