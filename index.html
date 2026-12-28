@@ -1220,7 +1220,7 @@
       <div class="mx-brand"><div class="brand-name">مناخ</div><div class="brand-sub">محطة مناخ للفلك والطقس والطوالع</div></div>
     </div>
     <div class="back-row" hidden><h1>الطقس</h1></div>
-    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="now">🌡️ الآن</button><button class="tab" type="button" data-tab="f14">📅 14 يوم 👑</button><button class="tab" type="button" data-tab="outing">🏕️ وين نطلع 👑</button><button class="tab" type="button" data-tab="dust">🌪️ الغبار 👑</button><button class="tab" type="button" data-tab="today">📜 مثل اليوم 👑</button><button class="tab" type="button" data-tab="sea">🌊 البحر</button></div>
+    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="now">🌡️ الآن</button><button class="tab" type="button" data-tab="f14">📅 14 يوم 👑</button><button class="tab" type="button" data-tab="outing">🏕️ وين نطلع 👑</button><button class="tab" type="button" data-tab="dust">🌪️ الغبار 👑</button><button class="tab" type="button" data-tab="today">📜 مثل اليوم 👑</button><button class="tab" type="button" data-tab="sea">🌊 البحر</button><button class="tab" type="button" data-tab="quakes">🌍 الزلازل</button></div>
     <div class="panes">
     <div class="pane" data-pane="now">
     <div class="ticker-wrap" hidden><div class="ticker-track" id="windTicker"><span></span><span></span></div></div>
@@ -1326,6 +1326,15 @@
     <div class="pane" data-pane="outing"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">وين أحسن طلعة هالأسبوع: بحر، كشتة بر، وادي، أو جبل — حسب الطقس</p><div id="mxOut"></div></div>
     <div class="pane" data-pane="dust"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">الغبار في ولايتك الحين وللأيام الجاية، مع تنبيه لما يزيد</p><div id="mxDust"></div></div>
     <div class="pane" data-pane="today"><p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">كيف كان الطقس في نفس هذا اليوم من السنين اللي فاتت</p><div id="mxToday"></div></div>
+    <div class="pane" data-pane="quakes">
+    <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 12px;">الزلازل المسجّلة في عُمان والمنطقة خلال آخر 30 يوم، والمسافة عن <b id="qkPlace">موقعك</b></p>
+    <div id="qkNext"></div>
+    <div class="card">
+      <div class="card-head"><h2>🌍 آخر الزلازل</h2><button class="muzna-btn" type="button" id="qkRefresh" style="padding:6px 12px;font-size:.85rem">↻ تحديث</button></div>
+      <div id="qkList"><div class="alert-note">جارٍ التحميل…</div></div>
+    </div>
+    <div class="alert-note" style="text-align:center">البيانات من هيئة المسح الجيولوجي الأمريكية (USGS) وتتحدث كل دقائق. للمعلومات الرسمية في عُمان تابع مركز رصد الزلازل بجامعة السلطان قابوس. وقت الهزة: ابتعد عن النوافذ واحتمِ تحت طاولة قوية.</div>
+    </div>
     <div class="pane" data-pane="sea">
     <p style="color:var(--text-2); font-size:.98rem; margin:0 0 12px;">المد والجزر وحالة البحر لأقرب نقطة بحرية لموقعك</p>
     <div class="card tide-hero">
@@ -1529,6 +1538,8 @@
       <div class="alert-row" data-pref="tides"><span style="font-size:1.2rem">🌊</span><span class="name">المد والجزر<small>قبل المد العالي والجزر</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="prayer"><span style="font-size:1.2rem">🕌</span><span class="name">أوقات الصلاة<small>إشعار عند دخول وقت كل صلاة</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="adhan"><span style="font-size:1.2rem">🔊</span><span class="name">صوت الأذان مع إشعار الصلاة<small>يرفع الأذان لما يدخل الوقت · <a href="#" id="adhanPreview" style="color:var(--cool-1)">▶️ استمع</a></small></span><div class="toggle"></div></div>
+      <div class="alert-row" data-pref="eclipse"><span style="font-size:1.2rem">🌘</span><span class="name">الكسوف والخسوف<small>تذكير قبل الكسوف والخسوف اللي تشوفه من عُمان</small></span><div class="toggle"></div></div>
+      <div class="alert-row" data-pref="quake"><span style="font-size:1.2rem">🌍</span><span class="name">الزلازل القريبة<small>تنبيه بالزلازل في عُمان والمنطقة (4 درجات فأكثر قريب منك)</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="moon"><span style="font-size:1.2rem">🌓</span><span class="name">أطوار القمر<small>المحاق والتربيعان والبدر</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="anwaa"><span style="font-size:1.2rem">✦</span><span class="name">الطوالع والأنواء<small>دخول نجم جديد ونهايته</small></span><div class="toggle"></div></div>
       <div class="alert-row" data-pref="conj"><span style="font-size:1.2rem">🪐</span><span class="name">اقترانات القمر<small>قبلها بيوم وقبل وقت المشاهدة بساعة</small></span><div class="toggle"></div></div>
@@ -1577,7 +1588,7 @@
   <!-- ============ SEASONS SUBPAGE ============ -->
   <section class="page tabbed" id="page-seasons">
     <div class="back-row"><h1>الأنواء والفلك</h1></div>
-    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="anwaa">✦ الأنواء</button><button class="tab" type="button" data-tab="agri">🌾 الزراعة 👑</button><button class="tab" type="button" data-tab="birds">🕊️ الطيور 👑</button><button class="tab" type="button" data-tab="khareef">🌫️ الخريف 👑</button><button class="tab" type="button" data-tab="seasons">🍂 الفصول</button><button class="tab" type="button" data-tab="zodiac">♈ الأبراج</button><button class="tab" type="button" data-tab="stars">⭐ النجوم</button><button class="tab" type="button" data-tab="moon">🌙 القمر</button><button class="tab" type="button" data-tab="conj">🪐 الاقترانات</button><button class="tab" type="button" data-tab="meteors">☄️ الشهب</button><button class="tab" type="button" data-tab="space">🛰️ الفضاء</button></div>
+    <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="anwaa">✦ الأنواء</button><button class="tab" type="button" data-tab="agri">🌾 الزراعة 👑</button><button class="tab" type="button" data-tab="birds">🕊️ الطيور 👑</button><button class="tab" type="button" data-tab="khareef">🌫️ الخريف 👑</button><button class="tab" type="button" data-tab="seasons">🍂 الفصول</button><button class="tab" type="button" data-tab="zodiac">♈ الأبراج</button><button class="tab" type="button" data-tab="stars">⭐ النجوم</button><button class="tab" type="button" data-tab="moon">🌙 القمر</button><button class="tab" type="button" data-tab="conj">🪐 الاقترانات</button><button class="tab" type="button" data-tab="meteors">☄️ الشهب</button><button class="tab" type="button" data-tab="eclipses">🌘 الكسوف والخسوف</button><button class="tab" type="button" data-tab="space">🛰️ الفضاء</button></div>
     <div class="panes">
     <div class="pane" data-pane="anwaa">
     <p style="color:var(--text-2); font-size:.98rem; margin:-8px 0 16px;">التقويم الفلكي الزراعي التقليدي — 28 نوءًا، كل واحد نجمه ووصفه وإرشاداته الزراعية</p>
@@ -1671,6 +1682,15 @@
       <div id="metList"><div class="alert-note">جارٍ الحساب…</div></div>
     </div>
     <div class="alert-note" style="text-align:center">العدد تقديري لسماء مظلمة بعيدًا عن أضواء المدن، وفي المدينة تشوف أقل بكثير. استلقِ وانظر للسماء كلها، واعطِ عينك ٢٠ دقيقة تتعود على الظلام.</div>
+    </div>
+    <div class="pane" data-pane="eclipses">
+    <p style="color:var(--text-2); font-size:.98rem; margin:0 0 12px;">مواعيد الكسوف والخسوف لسنة 2027، وإيش يبان منها من عُمان (الأوقات بتوقيت عُمان)</p>
+    <div id="eclNext"></div>
+    <div class="card">
+      <div class="card-head"><h2>🌘 الكسوف والخسوف 2027</h2></div>
+      <div id="eclList"></div>
+    </div>
+    <div class="alert-note" style="text-align:center">⚠️ لا تطالع الشمس أبدًا وقت الكسوف الجزئي بدون نظارة كسوف معتمدة (ISO 12312-2)، ولا بالنظارات الشمسية العادية. أما الخسوف فمشاهدته آمنة بالعين.</div>
     </div>
     <div class="pane" data-pane="space">
     <p style="color:var(--text-2); font-size:.98rem; margin:0 0 12px;">الأقمار الصناعية ومحطات الفضاء فوق <b id="spPlace">موقعك</b> — تبان كنجمة لامعة تتحرك بسرعة وبدون وميض</p>
@@ -5037,7 +5057,7 @@
 
 
   // ---------- per-category alert switches (in-app alerts; GitHub sends the phone push) ----------
-  function manakhAlertPrefs(){ try{ return Object.assign({ thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, adhan:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }, JSON.parse(localStorage.getItem('manakh_alerts') || '{}')); }catch(e){ return { thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, adhan:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }; } }
+  function manakhAlertPrefs(){ try{ return Object.assign({ thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, adhan:true, eclipse:true, quake:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }, JSON.parse(localStorage.getItem('manakh_alerts') || '{}')); }catch(e){ return { thunder:true, rain:true, wind:true, humidity:true, tides:true, prayer:true, adhan:true, eclipse:true, quake:true, moon:true, anwaa:true, conj:true, meteors:true, space:true }; } }
   function manakhAlertOn(k){ return !!manakhAlertPrefs()[k]; }
   function manakhLocalAlert(title, msg){ if(!notifOn) return; fireLocalAlert(title, msg, 'general'); showToast(title); }
   function manakhOnce(key){ try{ const k = 'manakh_once_' + key; if(localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); return true; }catch(e){ return true; } }
@@ -5767,6 +5787,9 @@
           add('meteors', 140 + i, eve, '☄️ الليلة ذروة شهب ' + e.sh.name, 'أفضل وقت الساعة ' + r.fTime.format(e.best.t) + ' جهة ' + r.dirOf(e.best.az) + ' — حوالي ' + r.rateText(e.best) + ' شهاب/ساعة في سماء مظلمة بعيدًا عن الأضواء');
         });
       }
+      if(window.manakhEclipseEvents){
+        window.manakhEclipseEvents().forEach(e => add('eclipse', e.slot, e.at, e.title, e.body));
+      }
       return ev;
     }
     async function spaceEvents(){
@@ -5795,32 +5818,62 @@
         lastEvents = events.map(({ slot, ...e }) => e);
         const viaServer = pushToken ? await syncPush(lastEvents) : false;
         const pend = await LN.getPending();
-        const old = (pend.notifications || []).filter(n => n.id >= BASE && n.id < BASE + 300 && n.id !== BASE + 199).map(n => ({ id:n.id }));
+        const old = (pend.notifications || []).filter(n => n.id >= BASE && n.id < BASE + 300 && n.id !== BASE + 199 && !(n.id >= BASE + 190 && n.id < BASE + 199)).map(n => ({ id:n.id }));
         if(old.length) await LN.cancel({ notifications: old });
         if(!notifOn) return;
         const list = [];
         // حد أبل ٦٤ إشعار معلّق: نحسب اللي محجوز لتذكير الزراعة، والباقي نوزعه على الأقرب وقتاً
         const agri = (pend.notifications || []).filter(n => n.id >= 9100 && n.id < 9220).length;
-        const room = Math.max(10, 62 - agri);
+        // آيفون: حد ٦٤ إشعار معلّق. أندرويد ما عنده هالحد، فنعطيه مساحة أكبر
+        const room = MX_AND ? 150 : Math.max(10, 62 - agri);
+        const evList = viaServer ? [] : events.filter(e => manakhAlertOn(e.k));
+        // نحجز مكان للتنبيهات الثانية (القمر والأنواء والكسوف…) عشان الصلاة ما تاخذ كل المساحة وتنقطع الباقية
+        const prayerCap = MX_AND ? 75 : Math.max(15, room - Math.min(evList.length, 22));
         if(manakhAlertOn('prayer') && window.manakhPrayerUpcoming){
-          // الصلاة محلية (دقيقة بالثانية) — لين ١٢ يوم قدّام، عشان توصل حتى لو ما فتحت التطبيق أيام
-          window.manakhPrayerUpcoming(13).slice(0, 60).forEach((p, i) => {
-            const n = { id: BASE + 200 + i, title: '🕌 حان الآن وقت صلاة ' + p.name, body: 'الساعة ' + p.hm + ' حسب توقيت ' + p.place, schedule:{ at: new Date(p.t) } };
+          // الصلاة محلية (دقيقة بالثانية) — أيام قدّام، عشان توصل حتى لو ما فتحت التطبيق أيام
+          window.manakhPrayerUpcoming(MX_AND ? 15 : 13).slice(0, prayerCap).forEach((p, i) => {
+            const n = { id: BASE + 200 + i, title: '🕌 حان الآن وقت صلاة ' + p.name, body: 'الساعة ' + p.hm + ' حسب توقيت ' + p.place, schedule:{ at: new Date(p.t), allowWhileIdle: true } };
             // 🔊 صوت الأذان: آيفون من ملف adhan.caf (أبل تشغّل أول ٣٠ ثانية)، وأندرويد من قناة الأذان (الأذان كامل)
             if(manakhAlertOn('adhan')){ if(MX_AND) n.channelId = 'manakh-adhan'; else n.sound = 'adhan.caf'; }
             list.push(n);
           });
         }
-        if(!viaServer) events.filter(e => manakhAlertOn(e.k)).forEach(e => list.push({ id: BASE + e.slot, title: e.title, body: e.body, schedule:{ at: new Date(e.at) } }));
+        evList.forEach(e => list.push({ id: BASE + e.slot, title: e.title, body: e.body, schedule:{ at: new Date(e.at), allowWhileIdle: true } }));
         list.sort((a, b) => a.schedule.at - b.schedule.at); list.splice(room);
         if(list.length) await LN.schedule({ notifications: list });
         paintNote();
       }catch(e){ console.warn('notifications', e); }
       finally{ busy = false; if(again){ again = false; setTimeout(reschedule, 500); } }
     }
+    // إشعار فوري (مثلاً زلزال جديد) — يوصل حتى لو التطبيق بالخلفية
+    let nowSeq = 0;
+    window.manakhNotifyNow = async (title, body) => {
+      try{
+        if(!notifOn) return;
+        const p = await LN.checkPermissions(); if(p.display !== 'granted') return;
+        await LN.schedule({ notifications:[{ id: BASE + 190 + (nowSeq++ % 8), title, body, schedule:{ at: new Date(Date.now() + 1500), allowWhileIdle: true } }] });
+      }catch(e){ if(typeof manakhLocalAlert === 'function') manakhLocalAlert(title, body); }
+    };
+    // أندرويد ١٢+: «المنبّهات الدقيقة» لازم تكون مسموحة وإلا الإشعار يتأخر أو يضيع
+    async function exactAlarmCheck(){
+      if(!MX_AND || !LN.checkExactNotificationSetting) return;
+      try{
+        const r = await LN.checkExactNotificationSetting();
+        let b = document.getElementById('exactAlarmBtn');
+        if(r && r.exact_alarm && r.exact_alarm !== 'granted'){
+          const n = document.getElementById('alertNote'); if(!n) return;
+          if(!b){ b = document.createElement('button'); b.id = 'exactAlarmBtn'; b.type = 'button'; b.className = 'muzna-btn primary'; b.style.cssText = 'margin-top:10px;width:100%';
+            b.textContent = '⏰ فعّل «المنبّهات والتذكيرات» عشان توصلك الإشعارات بوقتها بالضبط';
+            b.onclick = async () => { try{ await LN.changeExactNotificationSetting(); }catch(e){} setTimeout(() => { exactAlarmCheck(); reschedule(); }, 1500); };
+            n.after(b); }
+        }else if(b) b.remove();
+      }catch(e){}
+    }
+    setTimeout(exactAlarmCheck, 3000);
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(exactAlarmCheck, 1200); });
     function paintNote(){
       const n = document.getElementById('alertNote'); if(!n) return;
-      if(MX_AND){ n.textContent = 'التنبيهات المفعّلة هنا توصلك على الجوال حتى والتطبيق مقفل: أوقات الصلاة والاقترانات وأطوار القمر والأنواء والشهب ومرور المحطة. أما الرعد والمطر والرياح والمد فتنبّهك وأنت فاتح التطبيق.'; return; }
+      if(MX_AND){ n.textContent = 'التنبيهات المفعّلة هنا توصلك على الجوال حتى والتطبيق مقفل: أوقات الصلاة والاقترانات وأطوار القمر والأنواء والشهب والكسوف والخسوف ومرور المحطة. أما الرعد والزلازل والمطر والرياح والمد فتنبّهك وأنت فاتح التطبيق.'; return; }
       let st = document.getElementById('pushState');
       if(!st){ st = document.createElement('div'); st.id = 'pushState'; st.style.cssText = 'font-size:.86rem;opacity:.6;margin-top:6px;direction:rtl'; n.after(st); }
       st.textContent = 'حالة الخادم: ' + (pushReady ? 'متصل ✅' : pushToken ? 'جاري الربط…' : 'بانتظار رمز أبل') + (pushErr ? ' — ' + pushErr : '');
@@ -5998,6 +6051,110 @@
     new MutationObserver(() => { if(page.classList.contains('active')){ if(!state.weather.loaded) load('weather', true); if(!state.sky.loaded) load('sky', true); } }).observe(page, { attributes:true, attributeFilter:['class'] });
   })();
 
+})();
+</script>
+
+<script>
+/* ---------- 🌘 الكسوف والخسوف 2027 (المصدر: ناسا — كتالوج إسبيناك وميوس) ---------- */
+(function(){
+  const U = (y, mo, d, h, mi) => Date.UTC(y, mo - 1, d, h, mi);
+  const ECL = [
+    { t:U(2027,2,6,16,0), icon:'🌞', type:'كسوف حلقي', vis:false, title:'كسوف الشمس الحلقي', where:'أمريكا الجنوبية والمحيط الأطلسي وغرب أفريقيا', note:'ما يُرى من عُمان.' },
+    { t:U(2027,2,20,23,13), icon:'🌕', type:'خسوف شبه ظل', vis:true, title:'خسوف القمر شبه الظل', start:U(2027,2,20,21,12), end:U(2027,2,21,1,13),
+      rem:'يُرى من عُمان فجر الأحد بعد منتصف الليل: يبدأ 1:12 ص والذروة 3:13 ص.', note:'يُرى كامل من عُمان فجر الأحد 21 فبراير: يبدأ 1:12 ص، الذروة 3:13 ص، وينتهي 5:13 ص. القمر يعتم شوي من طرفه الجنوبي (تعتيم خفيف، يبان أوضح بالتصوير).' },
+    { t:U(2027,7,18,16,3), icon:'🌕', type:'خسوف شبه ظل', vis:false, title:'خسوف القمر شبه الظل', where:'جنوب آسيا وأستراليا', note:'ضئيل جدًا ولا يُلاحظ، وما يُرى من عُمان.' },
+    { t:U(2027,8,2,10,50), icon:'🌑', type:'كسوف كلي', vis:true, title:'كسوف الشمس الكلي «كسوف القرن»', start:U(2027,8,2,9,42), end:U(2027,8,2,11,52),
+      rem:'يبان جزئي من عُمان من 1:42 م إلى 3:52 م، والذروة 2:50 م — جهّز نظارة الكسوف ⚠️', note:'كلي في جنوب إسبانيا وشمال أفريقيا ومصر والسعودية واليمن، ومدته تصل 6 دقائق و23 ثانية. من عُمان يبان جزئي يوم الإثنين 2 أغسطس: في مسقط يبدأ 1:42 م والذروة 2:50 م (يغطي القمر حوالي 50٪ من الشمس) وينتهي 3:52 م، وفي صلالة يوصل حوالي 79٪.' },
+    { t:U(2027,8,17,7,14), icon:'🌕', type:'خسوف شبه ظل', vis:false, title:'خسوف القمر شبه الظل', where:'الأمريكتين والمحيط الهادئ', note:'يصير وقت النهار عندنا، فما يُرى من عُمان.' }
+  ];
+  const tz = { timeZone:'Asia/Muscat' };
+  const fD = new Intl.DateTimeFormat('ar-OM-u-nu-latn', Object.assign({ weekday:'long', day:'numeric', month:'long', year:'numeric' }, tz));
+  const fT = new Intl.DateTimeFormat('ar-OM-u-nu-latn', Object.assign({ hour:'numeric', minute:'2-digit' }, tz));
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(){
+    const L = document.getElementById('eclList'); if(!L) return;
+    const now = Date.now();
+    L.innerHTML = ECL.map(e => {
+      const past = (e.end || e.t) < now;
+      return '<div class="met-row' + (past ? ' past' : '') + '"><div style="font-size:1.6rem">' + e.icon + '</div><div class="mt"><b>' + esc(e.title) + '</b><span>' + esc(fD.format(e.t)) + ' · ' + esc(e.type) + '</span><span>' + (e.vis ? '✅ يُرى من عُمان — ' : '❌ ') + esc(e.note) + (e.where ? ' (يُرى من: ' + esc(e.where) + ')' : '') + '</span></div></div>';
+    }).join('');
+    const nx = ECL.find(e => e.vis && (e.end || e.t) > now), N = document.getElementById('eclNext');
+    if(N) N.innerHTML = nx ? '<div class="card" style="border:1px solid rgba(255,207,122,.4)"><div class="card-head"><h2>' + nx.icon + ' القادم في سماء عُمان</h2></div><div style="font-weight:800;font-size:1.1rem">' + esc(nx.title) + '</div><div style="color:var(--text-2);margin-top:4px">' + esc(fD.format(nx.start || nx.t)) + ' — بعد ' + Math.max(0, Math.ceil(((nx.start || nx.t) - now) / 86400000)) + ' يوم</div></div>' : '';
+  }
+  window.manakhEclipseEvents = function(){
+    const out = [];
+    ECL.filter(e => e.vis).forEach((e, i) => {
+      const st = e.start || e.t;
+      out.push({ at: st - 18 * 3600000, title: e.icon + ' ' + (e.type.indexOf('كسوف') === 0 ? 'بكرة ' : 'الليلة ') + e.title, body: e.rem || e.note, slot: 180 + i * 2 });
+      out.push({ at: st - 3600000, title: e.icon + ' بعد ساعة يبدأ ' + e.title, body: e.type.indexOf('كسوف') === 0 ? 'الذروة الساعة ' + fT.format(e.t) + ' — لا تطالع الشمس بدون نظارة كسوف معتمدة ⚠️' : 'الذروة الساعة ' + fT.format(e.t) + ' — طالع القمر بالعين، والتعتيم يبان أوضح بالتصوير', slot: 181 + i * 2 });
+    });
+    return out;
+  };
+  document.addEventListener('tabchange', e => { if(e.detail && e.detail.tab === 'eclipses') setTimeout(render, 30); });
+  setTimeout(render, 500);
+})();
+
+/* ---------- 🌍 الزلازل (USGS) ---------- */
+(function(){
+  const API = 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&limit=80&minmagnitude=2.5&minlatitude=10&maxlatitude=34&minlongitude=42&maxlongitude=66&starttime=';
+  const ls = { get(k, d){ try{ const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fD = new Intl.DateTimeFormat('ar-OM-u-nu-latn', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
+  const DIRS = ['الشمال','الشمال الشرقي','الشرق','الجنوب الشرقي','الجنوب','الجنوب الغربي','الغرب','الشمال الغربي'];
+  const me = () => { const c = (typeof selectedCityRef !== 'undefined' && selectedCityRef) || {}; return { lat: typeof c.lat === 'number' ? c.lat : 23.588, lon: typeof c.lon === 'number' ? c.lon : 58.383, name: c.name || c.ar || 'مسقط' }; };
+  function dist(a, b){ const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+  function bearing(a, b){ const r = Math.PI / 180, y = Math.sin((b.lon - a.lon) * r) * Math.cos(b.lat * r), x = Math.cos(a.lat * r) * Math.sin(b.lat * r) - Math.sin(a.lat * r) * Math.cos(b.lat * r) * Math.cos((b.lon - a.lon) * r); return (Math.atan2(y, x) / r + 360) % 360; }
+  const inOman = q => q.lat > 16.6 && q.lat < 26.5 && q.lon > 51.9 && q.lon < 59.9 && !(q.lat > 24.2 && q.lon < 56.0);
+  const DAR = { N:'شمال', S:'جنوب', E:'شرق', W:'غرب', NE:'شمال شرق', NW:'شمال غرب', SE:'جنوب شرق', SW:'جنوب غرب', NNE:'شمال شمال شرق', ENE:'شرق شمال شرق', ESE:'شرق جنوب شرق', SSE:'جنوب جنوب شرق', SSW:'جنوب جنوب غرب', WSW:'غرب جنوب غرب', WNW:'غرب شمال غرب', NNW:'شمال شمال غرب' };
+  const placeAr = p => { const m = /^(\d+) km ([NSEW]{1,3}) of (.+)$/.exec(p || ''); return m ? m[1] + ' كم ' + (DAR[m[2]] || m[2]) + ' <bdi dir="ltr">' + esc(m[3]) + '</bdi>' : '<bdi dir="ltr">' + esc(p) + '</bdi>'; };
+  const col = m => m >= 6 ? '#e5484d' : m >= 5 ? '#f76b15' : m >= 4 ? '#ffb224' : '#46a758';
+  let data = [], loading = false;
+  async function load(){
+    if(loading) return data; loading = true;
+    try{
+      const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+      const r = await fetch(API + since, { cache:'no-store' });
+      const j = await r.json();
+      data = (j.features || []).map(f => ({ id:f.id, mag:+f.properties.mag, place:f.properties.place || '', t:f.properties.time, lat:f.geometry.coordinates[1], lon:f.geometry.coordinates[0], depth:f.geometry.coordinates[2], url:f.properties.url }));
+      ls.set('manakh-quakes', { at: Date.now(), data });
+    }catch(e){ const c = ls.get('manakh-quakes', null); if(c) data = c.data || []; }
+    loading = false; return data;
+  }
+  function row(q, m){
+    const d = Math.round(dist(m, q)), dir = DIRS[Math.round(bearing(m, q) / 45) % 8];
+    return '<div class="met-row"><div style="min-width:52px;text-align:center"><div style="background:' + col(q.mag) + ';color:#111;border-radius:12px;font-weight:900;font-size:1.15rem;padding:6px 0">' + q.mag.toFixed(1) + '</div></div><div class="mt"><b>' + (inOman(q) ? '📍 داخل عُمان · ' : '') + placeAr(q.place) + '</b><span>' + esc(fD.format(q.t)) + ' · عمق ' + Math.round(q.depth) + ' كم</span><span>يبعد عنك ' + d.toLocaleString('en') + ' كم جهة ' + dir + '</span></div></div>';
+  }
+  async function render(force){
+    const L = document.getElementById('qkList'); if(!L) return;
+    const m = me(); const p = document.getElementById('qkPlace'); if(p) p.textContent = m.name;
+    if(force || !data.length) await load();
+    if(!data.length){ L.innerHTML = '<div class="alert-note">تعذّر تحميل الزلازل — تأكد من الإنترنت وجرّب ↻</div>'; return; }
+    L.innerHTML = data.slice(0, 40).map(q => row(q, m)).join('');
+    const near = data.filter(q => dist(m, q) < 700).sort((a, b) => b.t - a.t)[0], N = document.getElementById('qkNext');
+    if(N) N.innerHTML = near ? '<div class="card"><div class="card-head"><h2>📍 أقرب زلزال لك مؤخرًا</h2></div>' + row(near, m) + '</div>' : '<div class="card"><div style="font-weight:800">✅ ما فيه زلازل خلال 700 كم منك في آخر 30 يوم</div></div>';
+  }
+  // تنبيه بالزلازل الجديدة القريبة (لما يكون التطبيق مفتوح أو ترجع له)
+  async function check(){
+    if(typeof manakhAlertOn !== 'function' || !manakhAlertOn('quake')) return;
+    await load(); if(!data.length) return;
+    const seen = ls.get('manakh-quakes-seen', null), m = me();
+    if(!seen){ ls.set('manakh-quakes-seen', data.map(q => q.id)); return; }   // أول مرة: ما نزعجك بالقديم
+    const fresh = data.filter(q => seen.indexOf(q.id) < 0 && Date.now() - q.t < 6 * 3600000 && ((q.mag >= 4 && dist(m, q) < 800) || (inOman(q) && q.mag >= 3)));
+    ls.set('manakh-quakes-seen', data.map(q => q.id).concat(seen).slice(0, 400));
+    fresh.slice(0, 3).forEach(q => {
+      const d = Math.round(dist(m, q)), title = '🌍 زلزال بقوة ' + q.mag.toFixed(1) + (inOman(q) ? ' في عُمان' : ' قريب منك');
+      const body = placeAr(q.place).replace(/<[^>]+>/g, '') + ' — يبعد ' + d + ' كم · ' + fD.format(q.t);
+      if(window.manakhNotifyNow) window.manakhNotifyNow(title, body);
+      else if(typeof manakhLocalAlert === 'function') manakhLocalAlert(title, body);
+    });
+    if(fresh.length) render(false);
+  }
+  window.manakhQuakes = { load, render, check };
+  document.addEventListener('tabchange', e => { if(e.detail && e.detail.tab === 'quakes') setTimeout(() => render(false), 30); });
+  document.addEventListener('click', e => { if(e.target && e.target.id === 'qkRefresh'){ e.target.textContent = '…'; render(true).then(() => { e.target.textContent = '↻ تحديث'; }); } });
+  setTimeout(check, 8000);
+  setInterval(() => { if(document.visibilityState === 'visible') check(); }, 10 * 60000);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(check, 2500); });
 })();
 </script>
 </body>

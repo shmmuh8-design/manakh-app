@@ -112,7 +112,7 @@ workflows:
       - name: رقم الإصدار والبناء
         script: |
           cd ios/App
-          sed -i '' 's/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.7;/g' App.xcodeproj/project.pbxproj
+          sed -i '' 's/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.8;/g' App.xcodeproj/project.pbxproj
           agvtool new-version -all $((BUILD_NUMBER + 1))
       - name: بناء ملف IPA
         script: |
@@ -160,7 +160,7 @@ workflows:
           code = int(os.environ.get('BUILD_NUMBER', '1')) + 1
           s = re.sub(r'versionCode \d+', 'versionCode %d' % code, s)
           s = re.sub(r'applicationId "[^"]*"', 'applicationId "com.techlights.manakh"', s)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "1.7"', s)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "1.8"', s)
           if 'signingConfigs' not in s:
               s = s.replace('    buildTypes {', '''    signingConfigs {
                   release {
@@ -191,7 +191,7 @@ workflows:
           if 'xmlns:tools' not in m:
               m = m.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
           add = ''
-          for perm in ['android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.POST_NOTIFICATIONS']:
+          for perm in ['android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDULE_EXACT_ALARM', 'android.permission.RECEIVE_BOOT_COMPLETED']:
               if perm not in m:
                   add += '    <uses-permission android:name="%s" />\n' % perm
           if 'vending.BILLING' not in m:
