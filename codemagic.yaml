@@ -65,6 +65,8 @@ workflows:
           /usr/libexec/PlistBuddy -c "Delete :CFBundleDisplayName" $PLIST || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string مناخ" $PLIST
           /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string يستخدم مناخ موقعك لعرض الطقس ومواقيت الصلاة والقبلة والاقترانات لمكانك" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string يستخدم مناخ الكاميرا في «السماء الحية» لعرض النجوم والكواكب فوق صورة السماء أمامك، ولا يحفظ أي صورة" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :NSMotionUsageDescription string يستخدم مناخ حساسات الحركة والبوصلة في «السماء الحية» لمعرفة اتجاه جوالك في السماء" $PLIST || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleDevelopmentRegion ar" $PLIST || true
           /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" $PLIST || true
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" $PLIST
@@ -191,11 +193,13 @@ workflows:
           if 'xmlns:tools' not in m:
               m = m.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
           add = ''
-          for perm in ['android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDULE_EXACT_ALARM', 'android.permission.RECEIVE_BOOT_COMPLETED']:
+          for perm in ['android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDULE_EXACT_ALARM', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.CAMERA']:
               if perm not in m:
                   add += '    <uses-permission android:name="%s" />\n' % perm
           if 'vending.BILLING' not in m:
               add += '    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove" />\n'
+          if 'android.hardware.camera' not in m:
+              add += '    <uses-feature android:name="android.hardware.camera" android:required="false" />\n'
           m = m.replace('</manifest>', add + '</manifest>')
           open(mp, 'w').write(m)
           # خلفية داكنة بدل الأبيض حول التطبيق

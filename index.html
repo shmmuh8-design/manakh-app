@@ -1055,6 +1055,7 @@
 </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" defer></script>
+  <script src="art/sky-live.js" defer></script>
 </head>
 <body>
 <script>var MX_AND=!!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==="android"),MXDEV=MX_AND?"الجوال":"الآيفون";if(MX_AND)document.documentElement.classList.add("is-android");</script>
@@ -1636,7 +1637,10 @@
     </div>
   
     </div>
-    <div class="pane" data-pane="stars">    <div class="card" style="margin-top:4px;">
+    <div class="pane" data-pane="stars">    <div class="card sky-live-card" style="margin-top:4px;background:linear-gradient(135deg,#1a1050,#0b2a5c);border:1px solid #ffffff22;cursor:pointer" onclick="window.manakhOpenSky && window.manakhOpenSky()">
+      <div style="display:flex;align-items:center;gap:12px"><div style="font-size:2.2rem">🔭</div><div style="flex:1"><h2 style="margin:0">السماء الحية</h2><p style="margin:4px 0 0;color:var(--text-2);font-size:.92rem">وجّه جوالك للسماء وشوف أسماء النجوم والكواكب والأبراج مباشرة فوق الكاميرا</p></div><div style="font-size:1.3rem">‹</div></div>
+    </div>
+    <div class="card" style="margin-top:4px;">
       <div class="card-head"><h2>ساعات النجوم اليوم</h2><span class="chip live"><i class="dot-live"></i>مباشر</span></div>
       <p style="color:var(--text-2); font-size:.94rem; margin:-6px 0 10px;">تقسيم النهار والليل إلى 12 ساعة لكل منهما، كل ساعة يحكمها أحد الكواكب السبعة وله خواصه الفلكية التقليدية</p>
       <div id="starHoursList"></div>
@@ -1663,6 +1667,9 @@
     </div>
     <div class="pane" data-pane="conj">
     <p style="color:var(--text-2); font-size:.98rem; margin:0 0 12px;">اقترانات القمر بالكواكب والنجوم اللامعة مع أفضل وقت للمشاهدة من <b id="conjPlace">موقعك</b></p>
+    <div class="card sky-live-card" style="background:linear-gradient(135deg,#1a1050,#0b2a5c);border:1px solid #ffffff22;cursor:pointer" onclick="window.manakhOpenSky && window.manakhOpenSky()">
+      <div style="display:flex;align-items:center;gap:12px"><div style="font-size:2.2rem">🔭</div><div style="flex:1"><h2 style="margin:0">السماء الحية</h2><p style="margin:4px 0 0;color:var(--text-2);font-size:.92rem">وجّه جوالك للسماء وشوف أسماء النجوم والكواكب والأبراج مباشرة فوق الكاميرا</p></div><div style="font-size:1.3rem">‹</div></div>
+    </div>
     <div class="card">
       <div class="card-head"><h2>✨ في السماء الآن</h2><span class="chip live"><i class="dot-live"></i>مباشر</span></div>
       <div id="skyNowList"></div>
